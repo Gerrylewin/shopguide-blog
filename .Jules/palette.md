@@ -1,3 +1,8 @@
+## 2026-11-30 - Blog titles are not a template
+
+**Learning:** Posts kept shipping with the same AI title shape ("The 'X' Bottleneck/Crisis/Dilemma: Why N+ SKU ... Are Switching to..." and the later "Spec and Spec: The Industry Bottleneck" variant). Nothing in the repo forbade it, so the pattern regenerated on every new post.
+**Action:** Write each `title` as a fresh, direct sentence a person at ShopGuide would actually use. Target the post's real keyword and industry. Prefer about 45-65 characters. No em dashes or en dashes, no invented stats, no round-number SKU counts, no "Are Switching/Upgrading to", no stacked SKU + Shopify Plus + agentic/guided. Vary the opener. Colons are fine on real integration and feature titles. Follow `.Jules/blog-titles.md`. `node ./scripts/check-blog-titles.mjs` fails the build when a title slips back into the formula.
+
 ## 2024-10-24 - Screen Reader Only Labels on Newsletter Forms
 
 **Learning:** Adding `id` to an input element and linking it to a `sr-only` class `<label>` via `htmlFor` is an effective pattern to provide accessibility to visually-hidden or placeholder-reliant forms without compromising on clean, minimalist design typical of modern interfaces.
