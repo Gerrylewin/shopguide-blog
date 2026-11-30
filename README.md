@@ -123,14 +123,16 @@ Open [http://localhost:3000](http://localhost:3000) to view the blog.
 
 ### Contributing a blog post
 
-Before pushing a new or edited post, run the same two gates the Vercel build runs first:
+Before pushing a new or edited post, run the same gates the Vercel build runs first:
 
 ```bash
 yarn format
 node ./scripts/check-blog-hero-unique.mjs
+node ./scripts/check-blog-titles.mjs
 ```
 
 - Every post hero image (frontmatter `images:`) must use a unique Unsplash photo ID. A duplicate ID fails the whole deploy, even if the post itself looks fine.
+- Titles have to read like a person wrote them. The title check fails the deploy on the "Bottleneck / Crisis / Dilemma" formula, spec-pair openers, round-number SKU counts, and stock hype words. A colon on a real integration or feature title is fine. See `AGENTS.md`.
 - Open a pull request to `main` for every post branch. PR Checks runs both gates in GitHub Actions, where the log is readable; the Vercel failure email carries no log excerpt. Web/API pushes bypass the husky pre-commit hook, so do not rely on it alone.
 
 ### Important Documentation

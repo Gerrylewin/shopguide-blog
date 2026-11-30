@@ -1,8 +1,9 @@
 name: PR Checks
 
 # Runs the same pre-build gates that Vercel enforces during deployment, but on
-# every pull request — so a formatting slip or a duplicate blog hero image is
-# caught on the PR instead of silently aborting the Vercel deploy after merge.
+# every pull request — so a formatting slip, a formulaic blog title, or a
+# duplicate blog hero image is caught on the PR instead of silently aborting
+# the Vercel deploy after merge.
 
 on:
   pull_request:
@@ -10,7 +11,7 @@ on:
 
 jobs:
   checks:
-    name: Format & blog hero image checks
+    name: Format, blog titles, and hero images
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,3 +33,6 @@ jobs:
 
       - name: Blog hero image uniqueness check
         run: node ./scripts/check-blog-hero-unique.mjs
+
+      - name: Blog title check
+        run: node ./scripts/check-blog-titles.mjs

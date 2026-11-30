@@ -5,7 +5,8 @@
   "scripts": {
     "start": "next dev",
     "dev": "next dev",
-    "build": "yarn format:check && node ./scripts/check-blog-hero-unique.mjs && next build && cross-env NODE_OPTIONS='--experimental-json-modules' node ./scripts/postbuild.mjs",
+    "build": "yarn format:check && node ./scripts/check-blog-hero-unique.mjs && node ./scripts/check-blog-titles.mjs && next build && cross-env NODE_OPTIONS='--experimental-json-modules' node ./scripts/postbuild.mjs",
+    "check:titles": "node ./scripts/check-blog-titles.mjs",
     "serve": "next start",
     "analyze": "cross-env ANALYZE=true next build",
     "lint": "next lint --fix --dir pages --dir app --dir components --dir lib --dir layouts --dir scripts",
