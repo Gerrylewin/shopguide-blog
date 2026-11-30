@@ -25,8 +25,10 @@ function problems(title) {
   /** @type {string[]} */
   const hits = []
   if (/[\u2012\u2013\u2014\u2015]/.test(title)) hits.push('em dash or en dash')
-  if (ROUND_SKU.some((re) => re.test(title))) hits.push('round-number SKU count (5,000+ / 10,000 / 10k)')
-  if (STOCK.test(title)) hits.push('stock hype word (bottleneck, crisis, dilemma, trap, beyond, ...)')
+  if (ROUND_SKU.some((re) => re.test(title)))
+    hits.push('round-number SKU count (5,000+ / 10,000 / 10k)')
+  if (STOCK.test(title))
+    hits.push('stock hype word (bottleneck, crisis, dilemma, trap, beyond, ...)')
   if (/\b(?:are|is)\s+(?:switching|upgrading|moving|turning|ditching)\s+to\b/i.test(title)) {
     hits.push('"Are Switching/Upgrading/Moving to" formula')
   }
