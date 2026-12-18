@@ -44,7 +44,7 @@ If you are hitting the "Filter Wall," you don't need a more expensive theme or a
 
 **Agentic discovery** moves the filtering logic away from the static sidebar and into a dynamic conversation. Instead of a customer trying to find a blue, medium, cotton t-shirt by clicking boxes, they simply tell the ShopGuide agent what they want.
 
-Because ShopGuide plugs directly into the [Shopify Catalog API](/blog/shopify-catalog-api-large-inventory-management), it doesn't care if you have 1,000 products or 100,000. It indexes the full data graph, including metafields that standard filters often miss.
+Because ShopGuide plugs directly into the [Shopify Catalog API](/blog/shopify-catalog-api-large-inventory-management), it doesn't care if you have just crossed 1,000 products in a collection or a much larger catalog. It indexes the full data graph, including metafields that standard filters often miss.
 
 ## Technical Comparison: Legacy Filtering vs. Agentic Discovery
 
@@ -88,7 +88,7 @@ By deploying an agentic discovery layer, you bridge the gap between your massive
 Shopify’s native Search and Discovery app often disables filters on collections with more than 1,000 products to maintain storefront performance. Calculating the dynamic counts for every filter option across thousands of products can slow down page load times, so the system hides them to ensure the site stays fast.
 
 **How does ShopGuide bypass the 1,000 product limit?**
-ShopGuide doesn't rely on the storefront's liquid rendering for navigation. Instead, it uses the [Shopify Catalog API](/blog/shopify-catalog-api-large-inventory-management) to index your entire inventory in a separate vector database. When a customer interacts with the agent, it searches this index in near-constant time, regardless of whether you have 1,000 or 100,000 SKUs.
+ShopGuide doesn't rely on the storefront's liquid rendering for navigation. Instead, it uses the [Shopify Catalog API](/blog/shopify-catalog-api-large-inventory-management) to index your entire inventory in a separate vector database. When a customer interacts with the agent, it searches this index in near-constant time, whether you have just passed 1,000 SKUs or a much larger catalog.
 
 **Does agentic discovery work with Shopify Plus?**
 Absolutely. ShopGuide is optimized for high-volume Shopify Plus merchants who frequently run into the scalability limits of traditional themes and apps. It provides a "white-glove" discovery experience that matches the premium nature of Plus brands.
@@ -96,8 +96,8 @@ Absolutely. ShopGuide is optimized for high-volume Shopify Plus merchants who fr
 **Can I still use my traditional filters alongside ShopGuide?**
 Yes. ShopGuide sits on top of your existing store. You can keep your traditional filters for smaller collections where they still work, while the ShopGuide agent handles the complex discovery sessions on your larger, high-SKU collections where traditional navigation fails.
 
-**How long does it take to sync a large catalog of 10,000+ SKUs?**
-Initial indexing via the Catalog API is incredibly efficient. A catalog of 10,000 SKUs typically takes less than 10 minutes to fully index. After that, ShopGuide uses real-time webhooks to stay in sync, so any inventory or product changes are reflected in the agent's knowledge almost instantly.
+**How long does it take to sync my catalog?**
+Initial indexing via the Catalog API depends on catalog size. After that, ShopGuide uses real-time webhooks to stay in sync, so any inventory or product changes are reflected in the agent's knowledge.
 
 **What is the "Scroll of Death"?**
 The "Scroll of Death" occurs when a customer lands on a large collection without working filters and is forced to manually scroll through hundreds of products to find what they want. This leads to high bounce rates and "Choice Paralysis," where the customer becomes so overwhelmed by options that they leave without buying anything.

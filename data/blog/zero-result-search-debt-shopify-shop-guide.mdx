@@ -20,7 +20,7 @@ layout: PostLayout
 
 ## The Hidden Revenue Bleed in High-SKU Catalogs
 
-When a buyer arrives at a store carrying over 10,000 SKUs, they rarely arrive to browse aimlessly. They usually come with a hyper-specific problem, a exact set of technical constraints, or a tight deadline.
+When a buyer arrives at a store with a catalog that is hard to scan, they rarely arrive to browse aimlessly. They usually come with a hyper-specific problem, an exact set of technical constraints, or a tight deadline.
 
 Consider a store manager ordering bulk health ingredients from [Country Life Natural Foods](https://countrylifefoods.com). They enter a search for _"gluten-free rolled oats in 50lb sacks with non-GMO certification under $70"_.
 
@@ -39,7 +39,7 @@ This zero-result trap is not isolated to bulk food distributors. From technical 
 
 ## Why Keyword-Based Search Engines Create Search Debt
 
-Traditional storefront search engines were engineered for a simpler era of e-commerce when stores carried a few hundred products with simple variant trees. As catalogs expand into tens of thousands of SKUs, relying on standard character-matching tools creates severe structural bottlenecks:
+Traditional storefront search engines were engineered for a simpler era of e-commerce when stores carried a few hundred products with simple variant trees. As catalogs grow, relying on standard character-matching tools creates severe structural bottlenecks:
 
 1. **Exact Substring Dependence:** Keyword search matches raw text strings in product titles or tags. If a customer types a synonym, trade name, or conversational requirement, the engine fails to understand the underlying semantic meaning.
 2. **Metafield Blindspots:** Critical specifications—such as organic certifications, voltage ratings, or allergen parameters—often reside inside Shopify custom metafields. Standard storefront search widgets rarely index these deeply nested attributes in real time.
@@ -56,7 +56,7 @@ The following table illustrates how replacing passive storefront search with an 
 | **Traditional Keyword Search**  | Character-matching lookup engine based on product titles.               | Hardcoded filter menus, exact string matching, static pagination.                   | Simple stores with fewer than 500 SKUs and flat variant structures. | High bounce rate on complex queries; fails to parse buyer intent or constraints.                                   |
 | **Third-Party Search Widgets**  | External index-based search apps with auto-complete algorithms.         | Instant predictive search drop-downs, typo tolerance, manual boost rules.           | Mid-sized catalogs requiring fast auto-suggest capabilities.        | Requires endless manual rule tuning and fails on long-tail natural language requests.                              |
 | **Native Shopify Filters**      | Faceted navigation built directly into theme collection templates.      | Multi-select checkbox trees, price sliders, variant tag filters.                    | standard collection page navigation across structured categories.   | Breaks down past 25 filter limits or 1,000+ SKUs per collection page.                                              |
-| **ShopGuide Active Shop Guide** | On-page AI shopping agent integrated directly via Shopify GraphQL APIs. | Natural language reasoning, active clarifying questions, sub-second cart additions. | Large-catalog Shopify Plus stores (10,000+ SKUs).                   | Eliminates zero-result pages completely by acting as an expert floor manager that converts intent into exact SKUs. |
+| **ShopGuide Active Shop Guide** | On-page AI shopping agent integrated directly via Shopify GraphQL APIs. | Natural language reasoning, active clarifying questions, sub-second cart additions. | Shopify Plus stores with catalogs of many sizes.                    | Eliminates zero-result pages completely by acting as an expert floor manager that converts intent into exact SKUs. |
 
 ### Knowledge Takeaways
 

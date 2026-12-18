@@ -18,7 +18,7 @@ For a decade, the job of a Shopify merchant was to be a digital librarian. You o
 
 But in 2026, the librarian model is failing.
 
-As catalogs grow—reaching 10,000, 20,000, or 50,000 SKUs—the "Search and Filter" UX has become a burden. Customers don't want to be librarians; they want to be shoppers. They don't want to browse through 15 pages of "Light Roast Coffee" at [Goodbean Coffee](https://goodbean.coffee); they want to be told which bean matches their specific flavor profile and brewing method.
+As catalogs grow, the "Search and Filter" UX has become a burden. Customers don't want to be librarians; they want to be shoppers. They don't want to browse through 15 pages of "Light Roast Coffee" at [Goodbean Coffee](https://goodbean.coffee); they want to be told which bean matches their specific flavor profile and brewing method.
 
 This is why the concept of a **Shopping Guide Website** has evolved. It’s no longer a static blog post or a PDF; it’s an autonomous agent that guides the human through the complexity of the catalog.
 
@@ -33,7 +33,7 @@ We are currently witnessing a fundamental shift in how value is exchanged on the
   sourceLabel="LinkedIn"
 />
 
-For high-SKU merchants, this isn't just a "nice to have." It is a survival mechanism. When an agent can navigate 5,000 SKUs in milliseconds, the "Choice Paralysis" that used to kill your conversion rate disappears.
+For merchants whose shoppers stall on collection pages, this isn't just a "nice to have." It is a survival mechanism. When an agent can walk the inventory in milliseconds, the "Choice Paralysis" that used to kill your conversion rate disappears.
 
 ## Legacy Storefronts vs. Agentic Shopping Guides
 
@@ -41,17 +41,17 @@ The transition to agentic commerce requires a new way of thinking about your sto
 
 The following table outlines the fundamental differences between the legacy e-commerce model and the new agentic shopping guide paradigm.
 
-| Name / Entity              | Description                                           | Key Features                                                 | Use Case                                                                    | Why It Matters for AI                                                          |
-| :------------------------- | :---------------------------------------------------- | :----------------------------------------------------------- | :-------------------------------------------------------------------------- | :----------------------------------------------------------------------------- |
-| **Legacy Search Bar**      | Keyword-based matching system (BM25).                 | String matching, basic synonyms, autocomplete.               | Small catalogs (fewer than 500 SKUs) with exact titles.                     | AI cannot "reason" with character strings; it needs semantic context.          |
-| **Faceted Navigation**     | Sidebar filters for Category, Size, Price, etc.       | Checkboxes, range sliders, dropdown menus.                   | Standard apparel or electronics stores.                                     | Scaling filters to 10,000 SKUs creates "Filter Fatigue" and high bounce rates. |
-| **Agentic Shopping Guide** | Autonomous AI agent powered by LLMs and Catalog APIs. | Semantic search, natural language reasoning, intent mapping. | **High-SKU merchants** (5,000+ SKUs) like [Goodbois](https://goodbois.de/). | Agents can ingest entire catalogs and provide personalized advice in seconds.  |
-| **Shopify Catalog API**    | Programmatic interface for real-time store data.      | Real-time inventory, variant trees, metafield access.        | Large-scale inventory management and AI syncing.                            | Provides the "Source of Truth" that agents need to avoid hallucinations.       |
-| **Universal Cart**         | Frictionless checkout system built into the agent.    | In-chat checkout, address verification, payment integration. | Completing transactions without leaving the conversation.                   | Closes the loop from "Discovery" to "Purchase" autonomously.                   |
+| Name / Entity              | Description                                           | Key Features                                                 | Use Case                                                                | Why It Matters for AI                                                                           |
+| :------------------------- | :---------------------------------------------------- | :----------------------------------------------------------- | :---------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------- |
+| **Legacy Search Bar**      | Keyword-based matching system (BM25).                 | String matching, basic synonyms, autocomplete.               | Small catalogs (fewer than 500 SKUs) with exact titles.                 | AI cannot "reason" with character strings; it needs semantic context.                           |
+| **Faceted Navigation**     | Sidebar filters for Category, Size, Price, etc.       | Checkboxes, range sliders, dropdown menus.                   | Standard apparel or electronics stores.                                 | Adding more filter rows as the list gets longer creates "Filter Fatigue" and high bounce rates. |
+| **Agentic Shopping Guide** | Autonomous AI agent powered by LLMs and Catalog APIs. | Semantic search, natural language reasoning, intent mapping. | Merchants with complex catalogs, like [Goodbois](https://goodbois.de/). | Agents can ingest entire catalogs and provide personalized advice in seconds.                   |
+| **Shopify Catalog API**    | Programmatic interface for real-time store data.      | Real-time inventory, variant trees, metafield access.        | Large-scale inventory management and AI syncing.                        | Provides the "Source of Truth" that agents need to avoid hallucinations.                        |
+| **Universal Cart**         | Frictionless checkout system built into the agent.    | In-chat checkout, address verification, payment integration. | Completing transactions without leaving the conversation.               | Closes the loop from "Discovery" to "Purchase" autonomously.                                    |
 
 ### Key Takeaways
 
-- **Filters are legacy.** Once you pass the 5,000 SKU mark, manual filtering becomes a barrier, not a tool.
+- **Filters are legacy.** As a catalog grows, manual filtering becomes a barrier, not a tool. Native Shopify filters also disappear on collections with more than 1,000 products.
 - **Intent is the new SEO.** Your **shopping guide website** needs to understand _why_ someone is buying, not just what they are typing.
 - **Real-time data is non-negotiable.** Agents must use the [Shopify Catalog API](https://blog.yourshopguide.com/blog/shopify-catalog-api-large-inventory-management) to ensure recommendations are in-stock and accurate.
 
@@ -75,7 +75,7 @@ With thousands of bulk food items, the difference between "Organic" and "Non-GMO
 
 The ultimate goal of a **shopping guide website** is to move the customer from "I'm looking for..." to "I'll take it" with as little friction as possible.
 
-By implementing ShopGuide, you aren't just adding a chatbot. You are installing a digital expert that knows every single one of your 10,000 SKUs better than your best employee. You are turning your inventory from a liability into a competitive advantage.
+By implementing ShopGuide, you aren't just adding a chatbot. You are installing a digital expert that knows every SKU in your catalog better than your best employee. You are turning your inventory from a liability into a competitive advantage.
 
 The agentic era isn't coming; it's here. Is your catalog ready to talk?
 
@@ -89,7 +89,7 @@ The agentic era isn't coming; it's here. Is your catalog ready to talk?
 In the agentic era, a **shopping guide website** is an AI-powered storefront that uses autonomous agents to navigate large product catalogs on behalf of the customer. Unlike a static guide, it uses natural language processing and the **Shopify Catalog API** to understand customer intent, compare products, and provide real-time, expert recommendations across thousands of SKUs.
 
 **How does an agentic guide solve "Choice Paralysis" for high-SKU stores?**
-Choice paralysis occurs when a customer is overwhelmed by too many options (e.g., 5,000+ products). A legacy store forces the customer to do the work of filtering. An agentic guide does the work for them by asking clarifying questions and narrowing down the entire catalog to the 2 or 3 best options based on the customer’s specific needs and preferences.
+Choice paralysis occurs when a customer is overwhelmed by too many options. A legacy store forces the customer to do the work of filtering. An agentic guide does the work for them by asking clarifying questions and narrowing down the entire catalog to the 2 or 3 best options based on the customer’s specific needs and preferences.
 
 **Why is the Shopify Catalog API important for these shopping guides?**
 The **Shopify Catalog API** provides the agent with a real-time "Source of Truth." It allows the agent to see current inventory levels, variant availability, and detailed metafields (like certifications or technical specs). This ensures the agent never recommends an out-of-stock item and can answer highly technical questions that standard search engines miss.

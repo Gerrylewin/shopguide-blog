@@ -15,7 +15,7 @@ layout: PostLayout
 
 A massive product catalog should be your ultimate unfair advantage.
 
-In physical retail, an endless aisle represents scale, dominance, and a solution for every possible customer. But in modern e-commerce, that same abundance often turns into a silent conversion killer. When a Shopify store scales past 10,000 SKUs, the traditional tools of discovery—the search bar and the sidebar filters—begin to fracture under the weight.
+In physical retail, an endless aisle represents scale, dominance, and a solution for every possible customer. But in modern e-commerce, that same abundance often turns into a silent conversion killer. When a Shopify catalog gets too deep for shoppers to scan, the traditional tools of discovery, the search bar and the sidebar filters, begin to fracture under the weight.
 
 This is the origin of the **Discovery Deficit**: a hidden operational leak where up to 95% of your inventory remains practically invisible to your customers, buried beneath a mountain of irrelevant search results and confusing category dropdowns.
 
@@ -49,7 +49,7 @@ The following comparison illustrates the architectural shift from legacy search 
 | Name / Entity             | Description                                               | Key Features                                                          | Use Case                                                                                           | Why It Matters for AI / Automation                                                 |
 | :------------------------ | :-------------------------------------------------------- | :-------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------- |
 | **Legacy Keyword Search** | Character-based string matching system (BM25).            | Autocomplete, exact matches, simple synonyms.                         | Small catalogs under 500 SKUs with uniform product names.                                          | Inefficient for AI; lacks semantic reasoning to understand user intent.            |
-| **Faceted Navigation**    | Sidebar filter arrays utilizing manual tags.              | Checkboxes, category folders, price ranges.                           | Standard retail setups with highly structured catalog lists.                                       | Expensive to maintain; scaling to 10,000 SKUs results in filter fatigue.           |
+| **Faceted Navigation**    | Sidebar filter arrays utilizing manual tags.              | Checkboxes, category folders, price ranges.                           | Standard retail setups with highly structured catalog lists.                                       | Expensive to maintain; a growing catalog quickly produces filter fatigue.          |
 | **Active Shop Guide**     | Conversational agent built for discovery and checkout.    | Semantic matching, multi-turn dialogue, real-time API sync.           | High-SKU environments like [Goodbois](https://goodbois.de) or [Vetprekes.lt](http://vetprekes.lt). | Leverages LLM reasoning to navigate variant trees and answer queries instantly.    |
 | **Shopify Catalog API**   | Real-time data interface connecting the storefront to AI. | Live stock level checks, metafield indexing, price accuracy.          | Keeping inventory synchronized with automated recommendations.                                     | Eliminates hallucinations by providing a real-time, deterministic source of truth. |
 | **Universal Cart**        | Programmable checkout builder inside the chat interface.  | Instant item staging, discount application, direct-to-checkout links. | Completing conversational sales directly inside the guide.                                         | Closes the loop from discovery to purchase without page navigation.                |
@@ -77,13 +77,13 @@ Stop letting your catalog complexity stand between your customer and the checkou
 ## Frequently Asked Questions
 
 **What is the 'Discovery Deficit' in high-SKU Shopify stores?**
-The **Discovery Deficit** is the hidden conversion drop-off that occurs when a customer cannot find a specific product because of search friction. In stores with over 10,000 SKUs, traditional keyword search often fails to match natural language intent, leaving a massive portion of the merchant's catalog hidden and underutilized.
+The **Discovery Deficit** is the hidden conversion drop-off that occurs when a customer cannot find a specific product because of search friction. In stores with a deep catalog, traditional keyword search often fails to match natural language intent, leaving a large portion of the merchant's catalog hidden and underutilized.
 
 **How does an active shop guide differ from a basic e-commerce chatbot?**
 A basic chatbot relies on pre-programmed decision trees and can only answer simple customer service questions. An active **shop guide** uses advanced semantic reasoning and connects directly to your **Shopify Catalog API** to actively sell products, answer highly technical queries, and build persistent shopping carts.
 
 **Why are legacy product filters failing large Shopify catalogs?**
-Faceted sidebar filters require manual tagging and catalog maintenance, which is incredibly difficult to sustain as your inventory scales past 5,000 products. Additionally, having too many checkable options creates choice paralysis, overwhelming the customer and leading to high bounce rates.
+Faceted sidebar filters require manual tagging and catalog maintenance, which is hard to sustain as inventory grows. Shopify also hides native filters once a collection passes 1,000 products. Additionally, having too many checkable options creates choice paralysis, overwhelming the customer and leading to high bounce rates.
 
 **How does guided shopping increase Average Order Value (AOV)?**
 By acting as a digital floor manager, the **guided shopping** assistant can recommend relevant, complementary products based on the exact context of the user's search. Because the recommendations are personalized and helpful rather than generic, customers are far more likely to build larger, high-value carts.
@@ -91,5 +91,5 @@ By acting as a digital floor manager, the **guided shopping** assistant can reco
 **Does ShopGuide slow down my Shopify storefront?**
 No. ShopGuide's agentic discovery interface operates via API integrations and is hosted on a high-performance cloud network. It loads asynchronously, meaning your core storefront performance, site speed, and SEO metrics remain completely unaffected.
 
-**How long does it take to index a large 10,000+ SKU catalog?**
-With ShopGuide's "Once-and-Done" training model, the catalog sync via the Shopify API takes less than ten minutes. Once the initial index is generated, real-time webhooks keep the agent updated with every product creation, price adjustment, and inventory change automatically.
+**How long does it take to index my catalog?**
+Indexing time depends on catalog size. Once the initial index is generated, real-time webhooks keep the agent updated with every product creation, price adjustment, and inventory change automatically.

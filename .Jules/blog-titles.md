@@ -25,3 +25,5 @@ The title check (`node ./scripts/check-blog-titles.mjs`) runs on every post in P
 A colon is fine when the title is a real feature or integration, for example `Klaviyo + ShopGuide Integration: ...` or `ShopGuide vs. ZipChat: ...`. Length outside 45-65 does not fail the check. The formula does.
 
 Change only the title. If the body has an H1 that repeats the title, change that H1 too. Leave the slug, date, URL, body, images, and tags alone.
+
+Body copy, summaries, callouts, FAQs, and CTAs have a separate rule in `.Jules/blog-copy.md`. Do not reuse the same `10,000+` catalog-size pitch in the rest of the post. ShopGuide is for stores of all sizes.
