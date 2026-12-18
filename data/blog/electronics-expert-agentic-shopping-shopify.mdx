@@ -23,7 +23,7 @@ layout: PostLayout
 
 Picture yourself hunting for a very specific component: a 2TB NVMe Gen4 SSD with a built-in heatsink for a PS5. You land on a high-SKU electronics store. You type "PS5 SSD" into the search bar.
 
-The result? A 5,000-product **Discovery Desert**. You see external hard drives, thumb drives, and Gen3 SSDs that won't actually work. You have to click into every product page just to check the "Read/Write" speeds and the interface type.
+The result? A **Discovery Desert** of mixed storage products. You see external hard drives, thumb drives, and Gen3 SSDs that won't actually work. You have to click into every product page just to check the "Read/Write" speeds and the interface type.
 
 Ten minutes later, you're exhausted. You haven't bought anything. You’ve just hit the **Spec Fatigue Trap**.
 
@@ -50,12 +50,12 @@ By plugging directly into the [Shopify Catalog API](/blog/shopify-catalog-api-la
 
 The following table compares the different technological layers required to solve technical discovery in high-SKU electronics environments.
 
-| Name / Entity         | Description                                         | Key Features                                                                                        | Use Case                                               | Why It Matters for AI / Automation                                 |
-| :-------------------- | :-------------------------------------------------- | :-------------------------------------------------------------------------------------------------- | :----------------------------------------------------- | :----------------------------------------------------------------- |
-| **Agentic Discovery** | Semantic reasoning layer for technical catalogs.    | Real-time [Catalog API](/blog/shopify-catalog-api-large-inventory-management) sync, intent mapping. | Finding a specific GaN charger for a 16" MacBook.      | Allows AI to reason over compatibility without manual tagging.     |
-| **Spec Validation**   | Autonomous spec checking and compatibility logic.   | Metafield-aware, technical dependency mapping.                                                      | Verifying if a GPU fits a specific motherboard socket. | Reduces returns by ensuring technical "Right First Time" delivery. |
-| **Action Window**     | Configurable post-purchase order edit period.       | Autonomous variant swaps, address correction.                                                       | Swapping a Mini-ITX case for ATX after checkout.       | Automates routine support tasks through direct Shopify API writes. |
-| **Inventory Merit**   | Merit-based discovery for long-tail technical SKUs. | Zero-popularity bias, semantic search.                                                              | Surfacing rare adapters buried in a 20k SKU catalog.   | Ensures niche inventory is monetized based on intent, not clicks.  |
+| Name / Entity         | Description                                         | Key Features                                                                                        | Use Case                                                      | Why It Matters for AI / Automation                                 |
+| :-------------------- | :-------------------------------------------------- | :-------------------------------------------------------------------------------------------------- | :------------------------------------------------------------ | :----------------------------------------------------------------- |
+| **Agentic Discovery** | Semantic reasoning layer for technical catalogs.    | Real-time [Catalog API](/blog/shopify-catalog-api-large-inventory-management) sync, intent mapping. | Finding a specific GaN charger for a 16" MacBook.             | Allows AI to reason over compatibility without manual tagging.     |
+| **Spec Validation**   | Autonomous spec checking and compatibility logic.   | Metafield-aware, technical dependency mapping.                                                      | Verifying if a GPU fits a specific motherboard socket.        | Reduces returns by ensuring technical "Right First Time" delivery. |
+| **Action Window**     | Configurable post-purchase order edit period.       | Autonomous variant swaps, address correction.                                                       | Swapping a Mini-ITX case for ATX after checkout.              | Automates routine support tasks through direct Shopify API writes. |
+| **Inventory Merit**   | Merit-based discovery for long-tail technical SKUs. | Zero-popularity bias, semantic search.                                                              | Surfacing rare adapters buried in a deep electronics catalog. | Ensures niche inventory is monetized based on intent, not clicks.  |
 
 ### Key Takeaways
 
@@ -86,8 +86,8 @@ By deploying a shopping agent, you transform your complex catalog from a discove
 **How does agentic shopping handle complex electronics specs?**
 Unlike standard search which looks for exact text matches, agentic shopping uses semantic reasoning to understand the relationships between technical specifications. It can parse metafields for wattage, voltage, and compatibility standards (like PCIe 5.0 or WiFi 7) to ensure the customer finds exactly what they need based on intent, not just keywords.
 
-**Can ShopGuide handle a catalog of 20,000+ electronic components?**
-Yes. ShopGuide integrates directly with the [Shopify Catalog API](/blog/shopify-catalog-api-large-inventory-management), indexing massive inventories in near-constant time. Whether you have 500 or 50,000 SKUs, the agent uses vector-based discovery to provide near-instant, accurate recommendations.
+**Can a smaller electronics shop use ShopGuide?**
+Yes. ShopGuide integrates directly with the [Shopify Catalog API](/blog/shopify-catalog-api-large-inventory-management), indexing inventories in near-constant time. Whether you sell a short parts list or a much larger one, the agent uses vector-based discovery to provide near-instant, accurate recommendations.
 
 **How does this help reduce returns for technical stores?**
 The majority of technical returns are caused by compatibility errors—a customer buying the wrong size, socket, or connector. ShopGuide’s agents reduce this by asking clarifying questions and validating technical requirements _before_ the customer checks out, ensuring 'Right First Time' delivery.

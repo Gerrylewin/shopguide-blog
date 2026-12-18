@@ -41,7 +41,7 @@ When customer support teams receive these tickets hours later, the order has oft
 Most ecommerce platforms treat an order as an unchangeable database record the moment payment clears. Traditional storefront configurations offer only two extreme options:
 
 1. **Complete Order Lockdown:** The buyer cannot modify anything. If an address error occurs, the order ships to the wrong address, leading to a guaranteed return ticket and negative review.
-2. **Full Order Cancellation:** The merchant forces the buyer to cancel the entire order and re-navigate a complex catalog of 10,000+ SKUs to rebuild their cart. In high-SKU stores, over 40% of customers forced to re-order simply give up and bounce to a competitor.
+2. **Full Order Cancellation:** The merchant forces the buyer to cancel the entire order and re-navigate a complex catalog to rebuild their cart. In high-SKU stores, over 40% of customers forced to re-order simply give up and bounce to a competitor.
 
 In high-inventory environments, manual customer service intervention cannot keep up with order processing speeds. Automatic WMS (Warehouse Management System) sync pipelines pull orders within minutes. If a support agent takes two hours to read an incoming Zendesk or Gorgias ticket, the mispicked parcel is already on a delivery truck.
 
@@ -89,7 +89,7 @@ The following table compares legacy customer support approaches with automated a
 | **Manual Helpdesk Tickets**       | Customers submit email/chat tickets for human agents to process manually.     | Gorgias/Zendesk queues, delayed responses, manual Shopify admin order edits.        | Small catalogs with low daily order volume (under 20 orders/day). | Slow response times lead to warehouse mispicks before tickets are read.                          |
 | **Forced Order Cancellation**     | Merchants force buyers to cancel the full order and rebuild their cart.       | Full order voiding, automated store credit or refund triggers.                      | Basic storefront setups without automated WMS integrations.       | High drop-off rate; buyers rarely rebuild complex multi-item carts from scratch.                 |
 | **Static Self-Serve Forms**       | Rule-based iframe forms requiring manual order number and email lookup.       | Fixed input fields, strict validation rules, limited modification options.          | Mid-tier stores with standardized shipping options.               | Rigid forms fail on complex multi-variant swaps or custom address edge cases.                    |
-| **ShopGuide Agentic Order Edits** | Natural language AI agent handling post-purchase edits within a timed window. | Adjustable Action Window (minutes), live inventory check, Slack escalation handoff. | High-SKU Shopify Plus brands (10,000+ SKUs).                      | Eliminates up to 70% of WISMO/modification tickets while safeguarding 3PL fulfillment workflows. |
+| **ShopGuide Agentic Order Edits** | Natural language AI agent handling post-purchase edits within a timed window. | Adjustable Action Window (minutes), live inventory check, Slack escalation handoff. | Shopify Plus brands with catalogs of many sizes.                  | Eliminates up to 70% of WISMO/modification tickets while safeguarding 3PL fulfillment workflows. |
 
 ### Knowledge Takeaways
 
