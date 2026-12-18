@@ -11,11 +11,7 @@ interface CardProps {
 
 const Card = ({ title, description, imgSrc, href, target }: CardProps) => (
   <div className="md max-w-[544px] p-4 md:w-1/2">
-    <div
-      className={`${
-        imgSrc && 'h-full'
-      } overflow-hidden rounded-md border-2 border-gray-200/60 dark:border-gray-700/60`}
-    >
+    <div className={`${imgSrc && 'h-full'} overflow-hidden border border-[var(--sg-line-strong)]`}>
       {imgSrc &&
         (href ? (
           <Link href={href} target={target} aria-label={`Link to ${title}`}>
@@ -36,8 +32,8 @@ const Card = ({ title, description, imgSrc, href, target }: CardProps) => (
             height={306}
           />
         ))}
-      <div className="p-6">
-        <h2 className="mb-3 text-2xl leading-8 font-bold tracking-tight">
+      <div className="border-t border-[var(--sg-line)] p-6">
+        <h2 className="font-heading mb-3 text-2xl leading-8 font-bold tracking-tight">
           {href ? (
             <Link href={href} target={target} aria-label={`Link to ${title}`}>
               {title}
@@ -46,12 +42,12 @@ const Card = ({ title, description, imgSrc, href, target }: CardProps) => (
             title
           )}
         </h2>
-        <p className="prose mb-3 max-w-none text-gray-500 dark:text-gray-400">{description}</p>
+        <p className="prose mb-3 max-w-none text-[var(--sg-muted)]">{description}</p>
         {href && (
           <Link
             href={href}
             target={target}
-            className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400 text-base leading-6 font-medium"
+            className="text-base leading-6 font-medium text-[#2e9ab3] hover:underline"
             aria-label={`Link to ${title}`}
           >
             Learn more &rarr;

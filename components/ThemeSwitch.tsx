@@ -68,7 +68,7 @@ const ThemeSwitch = () => {
           <MenuButton
             aria-label="Theme switcher"
             title="Theme switcher"
-            className="hover:text-primary-500 dark:hover:text-primary-400 focus-visible:ring-primary-500 rounded-md transition-colors focus-visible:ring-2 focus-visible:outline-none"
+            className="hover:text-primary-500 dark:hover:text-primary-400 focus-visible:ring-primary-500 transition-colors focus-visible:ring-2 focus-visible:outline-none"
           >
             {mounted ? resolvedTheme === 'dark' ? <Moon /> : <Sun /> : <Blank />}
           </MenuButton>
@@ -82,14 +82,14 @@ const ThemeSwitch = () => {
           leaveFrom="transform opacity-100 scale-100"
           leaveTo="transform opacity-0 scale-95"
         >
-          <MenuItems className="ring-opacity-5 absolute right-0 z-50 mt-2 w-32 origin-top-right divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black focus:outline-hidden dark:bg-gray-800">
+          <MenuItems className="absolute right-0 z-50 mt-2 w-32 origin-top-right divide-y divide-[var(--sg-line)] border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] focus:outline-hidden">
             <RadioGroup value={theme} onChange={setTheme}>
               <div className="p-1">
                 <Radio value="light">
                   <MenuItem>
                     {({ focus }) => (
                       <button
-                        className={`${focus ? 'bg-primary-600 text-white' : ''} group flex w-full items-center rounded-md px-2 py-2 text-sm`}
+                        className={`${focus ? 'bg-primary-600 text-white' : ''} group flex w-full items-center px-2 py-2 text-sm`}
                       >
                         <div className="mr-2">
                           <Sun />
@@ -105,7 +105,7 @@ const ThemeSwitch = () => {
                       <button
                         className={`${
                           focus ? 'bg-primary-600 text-white' : ''
-                        } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
+                        } group flex w-full items-center px-2 py-2 text-sm`}
                       >
                         <div className="mr-2">
                           <Moon />
@@ -121,7 +121,7 @@ const ThemeSwitch = () => {
                       <button
                         className={`${
                           focus ? 'bg-primary-600 text-white' : ''
-                        } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
+                        } group flex w-full items-center px-2 py-2 text-sm`}
                       >
                         <div className="mr-2">
                           <Monitor />

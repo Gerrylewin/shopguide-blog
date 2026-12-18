@@ -160,10 +160,7 @@ export default function Comments({ slug }: { slug: string }) {
           </div>
         </CommentsErrorBoundary>
       ) : (
-        <button
-          onClick={() => setLoadComments(true)}
-          className="bg-primary-500 hover:bg-primary-600 dark:bg-primary-600 dark:hover:bg-primary-700 rounded-lg px-4 py-2 text-white transition-colors"
-        >
+        <button onClick={() => setLoadComments(true)} className="sg-btn px-4 py-2">
           Load Comments
         </button>
       )}

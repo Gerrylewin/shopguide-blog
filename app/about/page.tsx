@@ -4,7 +4,6 @@ import AuthorLayout from '@/layouts/AuthorLayout'
 import { coreContent } from 'pliny/utils/contentlayer'
 import { genPageMetadata } from 'app/seo'
 import Image from '@/components/Image'
-import BinaryFlowOverlay from '@/components/BinaryFlowOverlay'
 import SocialIcon from '@/components/social-icons'
 
 const MIRRORED_IMAGE =
@@ -26,25 +25,11 @@ export default function Page() {
       alt="Noah Müller"
       width={192}
       height={192}
-      className="h-48 w-48 rounded-full object-cover"
+      className="h-48 w-48 object-cover"
     />
   )
   const mirroredAvatarWithGlow = (
-    <div className="group/avatar relative isolate inline-flex">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[-10px] rounded-full bg-cyan-500/25 blur-xl transition-opacity duration-300 group-hover/avatar:opacity-95"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[-3px] rounded-full bg-cyan-400/45 blur-md transition-opacity duration-300 group-hover/avatar:opacity-100"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-cyan-300/50"
-      />
-      <span className="relative z-10 inline-flex rounded-full">{mirroredAvatar}</span>
-    </div>
+    <div className="inline-flex border border-[var(--sg-line-strong)]">{mirroredAvatar}</div>
   )
 
   return (
@@ -58,8 +43,8 @@ export default function Page() {
 
         {/* Founder section: photo left, text right (same layout as Isaac) */}
         <div className="items-start space-y-2 pt-8 pb-8 xl:grid xl:grid-cols-3 xl:space-y-0 xl:gap-x-8">
-          <div className="relative overflow-hidden rounded-2xl border border-gray-200/70 bg-white/70 px-6 pt-8 pb-6 dark:border-gray-700/70 dark:bg-gray-900/60">
-            <BinaryFlowOverlay accentColor="#0891b2" />
+          <div className="relative overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-6 pt-8 pb-6">
+            {/* Decorative overlay removed for the square lined redesign. */}
             <div className="relative z-10 flex flex-col items-center space-x-2">
               <a
                 href={NOAH_LINKEDIN}
@@ -125,8 +110,8 @@ export default function Page() {
         {/* Maxim Chepurin CTO section */}
         <div className="pt-8">
           <div className="items-start space-y-2 xl:grid xl:grid-cols-3 xl:space-y-0 xl:gap-x-8">
-            <div className="relative overflow-hidden rounded-2xl border border-gray-200/70 bg-white/70 px-6 pt-8 pb-6 dark:border-gray-700/70 dark:bg-gray-900/60">
-              <BinaryFlowOverlay accentColor="#0891b2" />
+            <div className="relative overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-6 pt-8 pb-6">
+              {/* Decorative overlay removed for the square lined redesign. */}
               <div className="relative z-10 flex flex-col items-center space-x-2">
                 <a
                   href="https://www.linkedin.com/in/maxim-chepurin"
@@ -134,28 +119,14 @@ export default function Page() {
                   rel="noopener noreferrer"
                   className="cursor-pointer transition-opacity hover:opacity-80"
                 >
-                  <div className="group/avatar relative isolate inline-flex">
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-[-10px] rounded-full bg-cyan-500/25 blur-xl transition-opacity duration-300 group-hover/avatar:opacity-95"
+                  <div className="inline-flex border border-[var(--sg-line-strong)]">
+                    <Image
+                      src="/static/images/maxim-chepurin.jpg"
+                      alt="Maxim Chepurin"
+                      width={192}
+                      height={192}
+                      className="h-48 w-48 object-cover"
                     />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-[-3px] rounded-full bg-cyan-400/45 blur-md transition-opacity duration-300 group-hover/avatar:opacity-100"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-cyan-300/50"
-                    />
-                    <span className="relative z-10 inline-flex rounded-full">
-                      <Image
-                        src="/static/images/maxim-chepurin.jpg"
-                        alt="Maxim Chepurin"
-                        width={192}
-                        height={192}
-                        className="h-48 w-48 rounded-full object-cover"
-                      />
-                    </span>
                   </div>
                 </a>
                 <h3 className="pt-4 pb-2 text-2xl leading-8 font-bold tracking-tight">

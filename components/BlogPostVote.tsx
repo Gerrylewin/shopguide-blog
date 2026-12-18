@@ -5,13 +5,12 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 const VOTER_STORAGE_KEY = 'shopguide-blog-voter-id'
 const voteStorageKey = (slug: string) => `shopguide-blog-vote:${slug}`
 
-/** Fixed bottom-left at lg+; keep below floating BlogAd (z-40) unless stacking issues arise */
-const FLOAT_SHELL =
-  'blog-post-vote-floating pointer-events-auto hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom,0px))] left-[max(1rem,env(safe-area-inset-left,0px))] z-[35] w-[min(calc(100vw-2rem),17.5rem)] rounded-xl border border-gray-200/90 bg-white/95 px-3.5 pb-3.5 pt-4 shadow-lg backdrop-blur-md transition-opacity duration-300 ease-out dark:border-gray-600 dark:bg-gray-950/95 lg:block'
+const SIDEBAR_SHELL =
+  'blog-post-vote-sidebar not-prose w-full border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-3 py-3 transition-opacity duration-300 ease-out'
 
 /** Mobile/tablet: base slot is after `.prose` in layout; if the post has an FAQ `h2`, we move this node before that heading (matches `BlogAdInlineWithInsertion`). */
 const INLINE_SHELL =
-  'blog-post-vote-inline not-prose relative mt-0 mb-8 w-full max-w-none rounded-xl border border-gray-200/90 bg-white/95 px-3.5 pb-3.5 pt-4 shadow-sm backdrop-blur-md transition-opacity duration-300 ease-out dark:border-gray-600 dark:bg-gray-950/95 lg:hidden max-sm:pt-6'
+  'blog-post-vote-inline not-prose relative mt-0 mb-8 w-full max-w-none border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-3 py-3 transition-opacity duration-300 ease-out md:hidden'
 
 function getOrCreateVoterId(): string {
   if (typeof window === 'undefined') return ''
@@ -54,7 +53,7 @@ type Phase = 'ask' | 'thanks' | 'gone'
 
 type Props = {
   slug: string
-  variant?: 'floating' | 'inline'
+  variant?: 'floating' | 'inline' | 'sidebar'
 }
 
 const THANKS_VISIBLE_MS = 2600
@@ -159,7 +158,8 @@ export default function BlogPostVote({ slug, variant = 'floating' }: Props) {
     return null
   }
 
-  const shellClass = variant === 'inline' ? INLINE_SHELL : FLOAT_SHELL
+  const shellClass =
+    variant === 'inline' ? INLINE_SHELL : variant === 'sidebar' ? SIDEBAR_SHELL : SIDEBAR_SHELL
   const fadeClass = fadeOut ? 'pointer-events-none opacity-0' : 'opacity-100'
 
   return (
@@ -185,24 +185,19 @@ export default function BlogPostVote({ slug, variant = 'floating' }: Props) {
         </div>
       ) : (
         <>
-          <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">
-            Was this helpful?
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <p className="sg-kicker">Was this helpful?</p>
+          <div className="mt-3 grid grid-cols-2 border border-[var(--sg-line-strong)]">
             <button
               type="button"
               onClick={() => submit('up')}
               disabled={submitting}
               aria-label="Thumbs up"
-              className={`inline-flex min-w-[6.5rem] flex-1 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+              className={`border-r border-[var(--sg-line-strong)] px-2.5 py-2 text-xs font-semibold tracking-[0.12em] uppercase ${
                 submitting
-                  ? 'cursor-wait border-gray-200 opacity-70 dark:border-gray-700'
-                  : 'hover:border-primary-400 dark:hover:border-primary-500 border-gray-300 bg-white text-gray-800 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-800'
+                  ? 'cursor-wait text-[var(--sg-muted)]'
+                  : 'text-[var(--sg-fg)] hover:bg-[color-mix(in_oklab,#2e9ab3_12%,transparent)]'
               }`}
             >
-              <span aria-hidden className="text-base leading-none select-none">
-                👍
-              </span>
               Yes
             </button>
             <button
@@ -210,15 +205,12 @@ export default function BlogPostVote({ slug, variant = 'floating' }: Props) {
               onClick={() => submit('down')}
               disabled={submitting}
               aria-label="Thumbs down"
-              className={`inline-flex min-w-[6.5rem] flex-1 items-center justify-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-medium transition ${
+              className={`px-2.5 py-2 text-xs font-semibold tracking-[0.12em] uppercase ${
                 submitting
-                  ? 'cursor-wait border-gray-200 opacity-70 dark:border-gray-700'
-                  : 'border-gray-300 bg-white text-gray-800 hover:border-amber-400 hover:bg-gray-50 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-100 dark:hover:border-amber-500 dark:hover:bg-gray-800'
+                  ? 'cursor-wait text-[var(--sg-muted)]'
+                  : 'text-[var(--sg-fg)] hover:bg-[color-mix(in_oklab,#2e9ab3_12%,transparent)]'
               }`}
             >
-              <span aria-hidden className="text-base leading-none select-none">
-                👎
-              </span>
               No
             </button>
           </div>

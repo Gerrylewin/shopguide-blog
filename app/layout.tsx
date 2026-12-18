@@ -8,7 +8,6 @@ import { SearchProvider, SearchConfig } from 'pliny/search'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { Analytics as VercelAnalytics } from '@vercel/analytics/next'
 import Header from '@/components/Header'
-import SectionContainer from '@/components/SectionContainer'
 import Footer from '@/components/Footer'
 import siteMetadata from '@/data/siteMetadata'
 import { ThemeProviders } from './theme-providers'
@@ -282,7 +281,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
       <body
-        className="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white"
+        className="bg-[var(--sg-bg)] pl-[calc(100vw-100%)] text-[var(--sg-fg)] antialiased"
         suppressHydrationWarning
       >
         <ClerkProvider afterSignOutUrl="/">
@@ -292,13 +291,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
                 <SpeedInsights />
                 <VercelAnalytics />
-                <SectionContainer>
-                  <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
-                    <Header />
-                    <main className="mb-auto">{children}</main>
-                  </SearchProvider>
-                </SectionContainer>
-                <Footer />
+                <div className="sg-page">
+                  <div className="sg-frame">
+                    <SearchProvider searchConfig={siteMetadata.search as SearchConfig}>
+                      <Header />
+                      <main className="mb-auto">{children}</main>
+                    </SearchProvider>
+                  </div>
+                  <Footer />
+                </div>
               </ThemeProviders>
             </GoogleAnalyticsProvider>
           </PostHogProvider>
