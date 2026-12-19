@@ -5,6 +5,7 @@ import Link from './Link'
 import Image from './Image'
 import { SHOPIFY_GREEN_WORDMARK_URL } from '@/lib/shopify-brand'
 import { SHOPIFY_APP_STORE_URL } from '@/data/shopifyApp'
+import BinaryFlowOverlay from '@/components/BinaryFlowOverlay'
 
 /**
  * Redesigned BlogAd - More Professional, Shopify-focused.
@@ -39,6 +40,11 @@ function BlogAdCard({
     <div
       className={`group relative overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] ${pad}`}
     >
+      <BinaryFlowOverlay accentColor="#2e9ab3" canvasClassName="opacity-60 dark:opacity-70" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--sg-bg)_58%,transparent)_0%,color-mix(in_oklab,var(--sg-bg)_22%,transparent)_72%,transparent_100%)]"
+      />
       <div className="relative z-10">
         <div className={`${headMb} flex items-center justify-between gap-2`}>
           <div className="flex min-w-0 items-center space-x-2">

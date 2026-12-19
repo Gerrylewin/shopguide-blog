@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+import BinaryFlowOverlay from '@/components/BinaryFlowOverlay'
 
 export type NewsletterFormVariant = 'default' | 'narrow'
 
@@ -77,9 +78,14 @@ export default function NewsletterFormWithLogging({
 
   return (
     <div
-      className={`w-full border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] ${narrow ? 'max-w-xl' : 'max-w-lg'}`}
+      className={`relative w-full overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] ${narrow ? 'max-w-xl' : 'max-w-lg'}`}
     >
-      <div className={narrow ? 'px-5 py-4' : 'p-6'}>
+      <BinaryFlowOverlay accentColor="#2e9ab3" canvasClassName="opacity-55 dark:opacity-68" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--sg-bg)_62%,transparent)_0%,color-mix(in_oklab,var(--sg-bg)_28%,transparent)_74%,transparent_100%)]"
+      />
+      <div className={`relative z-10 ${narrow ? 'px-5 py-4' : 'p-6'}`}>
         <p className="sg-kicker mb-3">Official ShopGuide Updates</p>
         <h2
           className={`font-heading font-extrabold text-[var(--sg-fg)] ${narrow ? 'mb-1 text-left text-lg leading-tight' : 'mb-2 text-2xl'}`}

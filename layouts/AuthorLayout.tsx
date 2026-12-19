@@ -2,6 +2,8 @@ import { ReactNode } from 'react'
 import type { Authors } from 'contentlayer/generated'
 import SocialIcon from '@/components/social-icons'
 import Image from '@/components/Image'
+import BinaryFlowOverlay from '@/components/BinaryFlowOverlay'
+import TeamAvatarGlow from '@/components/TeamAvatarGlow'
 
 interface Props {
   children: ReactNode
@@ -12,11 +14,15 @@ interface Props {
 export default function AuthorLayout({ children, content, hideHeading }: Props) {
   const { name, avatar, occupation, company, email, twitter, bluesky, linkedin, github } = content
   const avatarImage = avatar ? (
-    <Image src={avatar} alt="avatar" width={192} height={192} className="h-48 w-48 object-cover" />
+    <Image
+      src={avatar}
+      alt="avatar"
+      width={192}
+      height={192}
+      className="team-avatar-round h-48 w-48 object-cover"
+    />
   ) : null
-  const avatarWithGlow = avatarImage ? (
-    <div className="inline-flex border border-[var(--sg-line-strong)]">{avatarImage}</div>
-  ) : null
+  const avatarWithGlow = avatarImage ? <TeamAvatarGlow>{avatarImage}</TeamAvatarGlow> : null
 
   return (
     <>
@@ -30,7 +36,7 @@ export default function AuthorLayout({ children, content, hideHeading }: Props) 
         )}
         <div className="items-start space-y-2 xl:grid xl:grid-cols-3 xl:space-y-0 xl:gap-x-8">
           <div className="relative overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-6 pt-8 pb-6">
-            {/* Decorative overlay removed for the square lined redesign. */}
+            <BinaryFlowOverlay accentColor="#0891b2" />
             <div className="relative z-10 flex flex-col items-center space-x-2">
               {avatarWithGlow &&
                 (linkedin ? (
