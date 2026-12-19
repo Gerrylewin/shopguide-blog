@@ -7,12 +7,12 @@ export const metadata = genPageMetadata({ title: 'Projects' })
 export default function Projects() {
   return (
     <>
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
+      <div>
+        <div className="border-b border-[var(--sg-line-strong)] px-5 py-8 md:px-8">
+          <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[var(--sg-fg)]">
             Projects
           </h1>
-          <p className="text-lg leading-7 text-gray-500 dark:text-gray-400">
+          <p className="mt-3 text-base leading-7 text-[var(--sg-muted)]">
             Showcase your projects with a hero image (16 x 9)
           </p>
         </div>

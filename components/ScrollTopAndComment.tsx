@@ -33,7 +33,7 @@ const ScrollTopAndComment = () => {
           aria-label="Scroll To Comment"
           title="Scroll To Comment"
           onClick={handleScrollToComment}
-          className="focus-visible:ring-primary-500 rounded-full bg-gray-200 p-2 text-gray-500 transition-all hover:bg-gray-300 focus-visible:ring-2 focus-visible:outline-none dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
+          className="focus-visible:ring-primary-500 border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] p-2 text-[var(--sg-muted)] transition-all hover:text-[#2e9ab3] focus-visible:ring-2 focus-visible:outline-none"
         >
           <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
             <path
@@ -48,7 +48,7 @@ const ScrollTopAndComment = () => {
         aria-label="Scroll To Top"
         title="Scroll To Top"
         onClick={handleScrollTop}
-        className="focus-visible:ring-primary-500 rounded-full bg-gray-200 p-2 text-gray-500 transition-all hover:bg-gray-300 focus-visible:ring-2 focus-visible:outline-none dark:bg-gray-700 dark:text-gray-400 dark:hover:bg-gray-600"
+        className="focus-visible:ring-primary-500 border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] p-2 text-[var(--sg-muted)] transition-all hover:text-[#2e9ab3] focus-visible:ring-2 focus-visible:outline-none"
       >
         <svg className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
           <path

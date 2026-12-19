@@ -2,7 +2,6 @@ import { ReactNode } from 'react'
 import type { Authors } from 'contentlayer/generated'
 import SocialIcon from '@/components/social-icons'
 import Image from '@/components/Image'
-import BinaryFlowOverlay from '@/components/BinaryFlowOverlay'
 
 interface Props {
   children: ReactNode
@@ -13,24 +12,10 @@ interface Props {
 export default function AuthorLayout({ children, content, hideHeading }: Props) {
   const { name, avatar, occupation, company, email, twitter, bluesky, linkedin, github } = content
   const avatarImage = avatar ? (
-    <Image src={avatar} alt="avatar" width={192} height={192} className="h-48 w-48 rounded-full" />
+    <Image src={avatar} alt="avatar" width={192} height={192} className="h-48 w-48 object-cover" />
   ) : null
   const avatarWithGlow = avatarImage ? (
-    <div className="group/avatar relative isolate inline-flex">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[-10px] rounded-full bg-cyan-500/25 blur-xl transition-opacity duration-300 group-hover/avatar:opacity-95"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[-3px] rounded-full bg-cyan-400/45 blur-md transition-opacity duration-300 group-hover/avatar:opacity-100"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-cyan-300/50"
-      />
-      <span className="relative z-10 inline-flex rounded-full">{avatarImage}</span>
-    </div>
+    <div className="inline-flex border border-[var(--sg-line-strong)]">{avatarImage}</div>
   ) : null
 
   return (
@@ -44,8 +29,8 @@ export default function AuthorLayout({ children, content, hideHeading }: Props) 
           </div>
         )}
         <div className="items-start space-y-2 xl:grid xl:grid-cols-3 xl:space-y-0 xl:gap-x-8">
-          <div className="relative overflow-hidden rounded-2xl border border-gray-200/70 bg-white/70 px-6 pt-8 pb-6 dark:border-gray-700/70 dark:bg-gray-900/60">
-            <BinaryFlowOverlay accentColor="#0891b2" />
+          <div className="relative overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-6 pt-8 pb-6">
+            {/* Decorative overlay removed for the square lined redesign. */}
             <div className="relative z-10 flex flex-col items-center space-x-2">
               {avatarWithGlow &&
                 (linkedin ? (

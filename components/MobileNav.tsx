@@ -32,7 +32,7 @@ const MobileNav = () => {
         aria-label="Toggle Menu"
         aria-expanded={navShow}
         onClick={onToggleNav}
-        className="focus-visible:ring-primary-500 rounded-md focus-visible:ring-2 focus-visible:outline-none sm:hidden"
+        className="focus-visible:ring-primary-500 focus-visible:ring-2 focus-visible:outline-none sm:hidden"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
@@ -94,7 +94,7 @@ const MobileNav = () => {
               </nav>
 
               <button
-                className="hover:text-primary-500 dark:hover:text-primary-400 focus-visible:ring-primary-500 fixed top-7 right-4 z-80 h-16 w-16 rounded-md p-4 text-gray-900 focus-visible:ring-2 focus-visible:outline-none dark:text-gray-100"
+                className="hover:text-primary-500 dark:hover:text-primary-400 focus-visible:ring-primary-500 fixed top-7 right-4 z-80 h-16 w-16 p-4 text-gray-900 focus-visible:ring-2 focus-visible:outline-none dark:text-gray-100"
                 aria-label="Close Menu"
                 onClick={onToggleNav}
               >
