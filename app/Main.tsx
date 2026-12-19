@@ -4,6 +4,7 @@ import Image from '@/components/Image'
 import siteMetadata from '@/data/siteMetadata'
 import { formatDateIso } from '@/lib/formatDate'
 import NewsletterFormWithLogging from '@/components/NewsletterFormWithLogging'
+import BinaryFlowOverlay from '@/components/BinaryFlowOverlay'
 
 const MAX_DISPLAY = 5
 const TOP_BANNER_IMAGE =
@@ -27,13 +28,20 @@ export default function Home({ posts }) {
         <div className="hidden border-r border-[var(--sg-line-strong)] px-5 py-8 md:block">
           <p className="sg-kicker">Index</p>
         </div>
-        <div className="px-5 py-8 md:px-8">
-          <h1 className="font-heading text-4xl leading-none font-extrabold tracking-tight text-[var(--sg-fg)] md:text-5xl">
-            Latest posts
-          </h1>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-[var(--sg-muted)]">
-            {siteMetadata.description}
-          </p>
+        <div className="relative overflow-hidden px-5 py-8 md:px-8">
+          <BinaryFlowOverlay accentColor="#2e9ab3" canvasClassName="opacity-55 dark:opacity-68" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--sg-bg)_62%,transparent)_0%,color-mix(in_oklab,var(--sg-bg)_28%,transparent)_74%,transparent_100%)]"
+          />
+          <div className="relative z-10">
+            <h1 className="font-heading text-4xl leading-none font-extrabold tracking-tight text-[var(--sg-fg)] md:text-5xl">
+              Latest posts
+            </h1>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-[var(--sg-muted)]">
+              {siteMetadata.description}
+            </p>
+          </div>
         </div>
       </div>
       <ul>
