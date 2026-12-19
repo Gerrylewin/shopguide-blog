@@ -662,3 +662,9 @@ input:-webkit-autofill:focus {
 .rounded {
   border-radius: 0 !important;
 }
+
+/* Team page avatars and cyan glow rings keep their circular shape. */
+.team-avatar-round,
+.team-avatar-round img {
+  border-radius: 9999px !important;
+}
