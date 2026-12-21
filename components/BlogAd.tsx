@@ -151,12 +151,12 @@ export default function BlogAd() {
 export function BlogAdInline() {
   return (
     <div
-      className="blog-ad-inline not-prose mt-0 mb-10"
+      className="blog-ad-inline not-prose mt-0"
       id="blog-ad-inline-mobile"
       style={{ display: 'none' }}
     >
       {/* Hidden only where the floating ad has room outside the page frame (see BlogAd). */}
-      <div className="mx-auto w-full max-w-lg min-[1856px]:hidden">
+      <div className="mx-auto mb-10 w-full max-w-lg min-[1856px]:hidden">
         <BlogAdCard centeredText />
       </div>
     </div>
