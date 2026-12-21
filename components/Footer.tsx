@@ -42,7 +42,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   data-sg-cta="footer-free-audit"
-                  className="mt-6 inline-flex min-h-11 items-center rounded-full bg-white px-6 text-[0.95rem] font-semibold text-[#2c9ab4] no-underline transition hover:bg-white/90 hover:text-[#2c9ab4]"
+                  className="mt-6 inline-flex min-h-11 items-center bg-white px-6 text-[0.95rem] font-semibold text-[#1f7a8c] no-underline transition hover:bg-white/90 hover:text-[#1f7a8c]"
                 >
                   {col.button.label}
                 </a>
