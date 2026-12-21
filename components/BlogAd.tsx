@@ -133,12 +133,13 @@ export default function BlogAd() {
     }
   }, [])
 
-  // Sits outside the 1280px page frame (.sg-frame), never over the article. It only fits there
-  // from 1856px wide (frame + 2 × (15.5rem card + gaps)); narrower screens get the in-article ad.
+  // Sits outside the 1280px page frame (.sg-frame), never over the article. Its width shrinks to the
+  // space right of the frame (max 15.5rem). From 1776px that space holds a 13.5rem card without the
+  // header badge colliding; narrower screens get the in-article ad.
   return (
-    <div className="hidden min-[1856px]:block">
+    <div className="hidden min-[1776px]:block">
       <div
-        className={`blog-ad-floating fixed top-24 left-[calc(50%+640px+1rem)] z-40 w-[15.5rem] transition-all duration-500 ease-out ${
+        className={`blog-ad-floating fixed top-24 left-[calc(50%+640px+1rem)] z-40 w-[min(15.5rem,calc(50%-640px-2rem))] transition-all duration-500 ease-out ${
           showAd ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-12 opacity-0'
         }`}
       >
@@ -156,7 +157,7 @@ export function BlogAdInline() {
       style={{ display: 'none' }}
     >
       {/* Hidden only where the floating ad has room outside the page frame (see BlogAd). */}
-      <div className="mx-auto mb-10 w-full max-w-lg min-[1856px]:hidden">
+      <div className="mx-auto mb-10 w-full max-w-lg min-[1776px]:hidden">
         <BlogAdCard centeredText />
       </div>
     </div>
