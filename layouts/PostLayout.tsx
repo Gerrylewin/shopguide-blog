@@ -120,7 +120,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
             </div>
           </aside>
 
-          <div className="min-w-0 px-5 py-6 md:px-8 lg:pr-[17rem]">
+          <div className="min-w-0 px-5 py-6 md:px-8">
             {displayImage && (
               <div className="relative mb-6 aspect-[16/9] w-full overflow-hidden border border-[var(--sg-line-strong)]">
                 <Image

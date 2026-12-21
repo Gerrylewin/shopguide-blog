@@ -7,6 +7,8 @@ export type FooterColumn = {
   titleHref: string
   titleTargetBlank?: boolean
   links: { label: string; href: string }[]
+  /** Optional button under the links (shown as a button, not a link). */
+  button?: { label: string; href: string }
 }
 
 export const footerColumns: FooterColumn[] = [
@@ -23,6 +25,10 @@ export const footerColumns: FooterColumn[] = [
         href: `${shopStoreUrl}/blogs/why-shopguide/shopguide-vs-tidio`,
       },
     ],
+    button: {
+      label: 'Free store audit',
+      href: 'https://shop-guide-audit-tool.vercel.app/?utm_source=blog&utm_medium=footer',
+    },
   },
   {
     title: 'Integrations',

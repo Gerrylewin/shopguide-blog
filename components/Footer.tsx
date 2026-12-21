@@ -36,6 +36,17 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
+              {col.button && (
+                <a
+                  href={col.button.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-sg-cta="footer-free-audit"
+                  className="mt-6 inline-flex min-h-11 items-center rounded-full bg-white px-6 text-[0.95rem] font-semibold text-[#2c9ab4] no-underline transition hover:bg-white/90 hover:text-[#2c9ab4]"
+                >
+                  {col.button.label}
+                </a>
+              )}
             </div>
           ))}
         </div>
