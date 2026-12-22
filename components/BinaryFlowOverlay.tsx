@@ -5,6 +5,7 @@ import { useEffect, useRef } from 'react'
 type BinaryFlowOverlayProps = {
   accentColor?: string
   className?: string
+  canvasClassName?: string
 }
 
 const BINARY_FLOW_CHARS = ' 0011~'
@@ -17,6 +18,7 @@ const clamp = (value: number, min: number, max: number) => Math.max(min, Math.mi
 export default function BinaryFlowOverlay({
   accentColor = '#0ea5e9',
   className = '',
+  canvasClassName = 'opacity-65 dark:opacity-75',
 }: BinaryFlowOverlayProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -139,7 +141,7 @@ export default function BinaryFlowOverlay({
 
   return (
     <div className={`pointer-events-none absolute inset-0 ${className}`} ref={containerRef}>
-      <canvas className="h-full w-full opacity-65 dark:opacity-75" ref={canvasRef} />
+      <canvas className={`h-full w-full ${canvasClassName}`} ref={canvasRef} />
     </div>
   )
 }

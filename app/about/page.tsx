@@ -5,6 +5,7 @@ import { coreContent } from 'pliny/utils/contentlayer'
 import { genPageMetadata } from 'app/seo'
 import Image from '@/components/Image'
 import BinaryFlowOverlay from '@/components/BinaryFlowOverlay'
+import TeamAvatarGlow from '@/components/TeamAvatarGlow'
 import SocialIcon from '@/components/social-icons'
 
 const MIRRORED_IMAGE =
@@ -26,30 +27,14 @@ export default function Page() {
       alt="Noah Müller"
       width={192}
       height={192}
-      className="h-48 w-48 rounded-full object-cover"
+      className="team-avatar-round h-48 w-48 object-cover"
     />
   )
-  const mirroredAvatarWithGlow = (
-    <div className="group/avatar relative isolate inline-flex">
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[-10px] rounded-full bg-cyan-500/25 blur-xl transition-opacity duration-300 group-hover/avatar:opacity-95"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[-3px] rounded-full bg-cyan-400/45 blur-md transition-opacity duration-300 group-hover/avatar:opacity-100"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-cyan-300/50"
-      />
-      <span className="relative z-10 inline-flex rounded-full">{mirroredAvatar}</span>
-    </div>
-  )
+  const mirroredAvatarWithGlow = <TeamAvatarGlow>{mirroredAvatar}</TeamAvatarGlow>
 
   return (
     <>
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
+      <div className="divide-y divide-gray-200 px-5 md:px-8 dark:divide-gray-700">
         <div className="space-y-2 pt-6 pb-8 md:space-y-5">
           <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
             Team
@@ -58,7 +43,7 @@ export default function Page() {
 
         {/* Founder section: photo left, text right (same layout as Isaac) */}
         <div className="items-start space-y-2 pt-8 pb-8 xl:grid xl:grid-cols-3 xl:space-y-0 xl:gap-x-8">
-          <div className="relative overflow-hidden rounded-2xl border border-gray-200/70 bg-white/70 px-6 pt-8 pb-6 dark:border-gray-700/70 dark:bg-gray-900/60">
+          <div className="relative overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-6 pt-8 pb-6">
             <BinaryFlowOverlay accentColor="#0891b2" />
             <div className="relative z-10 flex flex-col items-center space-x-2">
               <a
@@ -125,7 +110,7 @@ export default function Page() {
         {/* Maxim Chepurin CTO section */}
         <div className="pt-8">
           <div className="items-start space-y-2 xl:grid xl:grid-cols-3 xl:space-y-0 xl:gap-x-8">
-            <div className="relative overflow-hidden rounded-2xl border border-gray-200/70 bg-white/70 px-6 pt-8 pb-6 dark:border-gray-700/70 dark:bg-gray-900/60">
+            <div className="relative overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-6 pt-8 pb-6">
               <BinaryFlowOverlay accentColor="#0891b2" />
               <div className="relative z-10 flex flex-col items-center space-x-2">
                 <a
@@ -134,29 +119,15 @@ export default function Page() {
                   rel="noopener noreferrer"
                   className="cursor-pointer transition-opacity hover:opacity-80"
                 >
-                  <div className="group/avatar relative isolate inline-flex">
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-[-10px] rounded-full bg-cyan-500/25 blur-xl transition-opacity duration-300 group-hover/avatar:opacity-95"
+                  <TeamAvatarGlow>
+                    <Image
+                      src="/static/images/maxim-chepurin.jpg"
+                      alt="Maxim Chepurin"
+                      width={192}
+                      height={192}
+                      className="team-avatar-round h-48 w-48 object-cover"
                     />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-[-3px] rounded-full bg-cyan-400/45 blur-md transition-opacity duration-300 group-hover/avatar:opacity-100"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 rounded-full ring-1 ring-cyan-300/50"
-                    />
-                    <span className="relative z-10 inline-flex rounded-full">
-                      <Image
-                        src="/static/images/maxim-chepurin.jpg"
-                        alt="Maxim Chepurin"
-                        width={192}
-                        height={192}
-                        className="h-48 w-48 rounded-full object-cover"
-                      />
-                    </span>
-                  </div>
+                  </TeamAvatarGlow>
                 </a>
                 <h3 className="pt-4 pb-2 text-2xl leading-8 font-bold tracking-tight">
                   Maxim Chepurin

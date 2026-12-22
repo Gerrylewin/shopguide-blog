@@ -5,18 +5,19 @@ export const metadata = genPageMetadata({ title: 'Newsletter - ShopGuide Blog' }
 
 export default function Newsletter() {
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center py-12">
-      <div className="w-full max-w-2xl px-4 sm:px-6 xl:px-0">
-        <div className="mb-10 text-center">
-          <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-5xl md:leading-14 dark:text-gray-100">
-            Subscribe to our Newsletter
-          </h1>
-          <p className="mt-4 text-lg leading-7 text-gray-500 dark:text-gray-400">
-            Get the latest insights on Agentic Commerce, AI trends, and Shopify growth strategies
-            delivered straight to your inbox.
-          </p>
-        </div>
-        <div className="flex justify-center">
+    <div className="grid min-h-[60vh] md:grid-cols-[220px_minmax(0,1fr)]">
+      <div className="hidden border-r border-[var(--sg-line-strong)] px-5 py-8 md:block">
+        <p className="sg-kicker">Newsletter</p>
+      </div>
+      <div className="px-5 py-10 md:px-8">
+        <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[var(--sg-fg)]">
+          Subscribe to our Newsletter
+        </h1>
+        <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--sg-muted)]">
+          Get the latest insights on Agentic Commerce, AI trends, and Shopify growth strategies
+          delivered straight to your inbox.
+        </p>
+        <div className="mt-8">
           <NewsletterFormWithLogging />
         </div>
       </div>

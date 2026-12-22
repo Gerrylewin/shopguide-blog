@@ -1,0 +1,130 @@
+---
+title: 'ShopGuide Integrations: Your Apps in the Shopper Conversation'
+date: '2026-12-21'
+lastmod: '2026-12-21'
+tags:
+  - 'shopguide-integrations'
+  - 'shopify-integration-partners'
+  - 'shopify-app-integrations'
+  - 'on-page-agent'
+  - 'agentic-commerce'
+  - 'klaviyo'
+  - 'judge-me'
+  - 'smile-io'
+draft: false
+callout: 'Merchants already pay for reviews, email, loyalty and support. ShopGuide puts those facts into the on-page conversation instead of a separate widget the shopper never opens.'
+summary: >-
+  How ShopGuide integrations work. The apps you already run (Klaviyo, Judge.me, Rivyo, Smile.io, Alia, Slack) attach to one theme block and live Catalog API reads. What each one does for the merchant and the shopper. Honest limits.
+images:
+  - 'https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=1200&q=80'
+authors: ['default']
+layout: PostLayout
+---
+
+Most Shopify merchants do not want another dashboard. They want the apps they already pay for to show up when the shopper is deciding.
+
+ShopGuide is an on-page agent. It lives in a theme block. It reads the live Shopify Catalog API during the conversation so stock, variants and price match the store. ShopGuide integrations let Klaviyo, Judge.me, Rivyo, Smile.io, Alia and Slack attach to that same conversation.
+
+No second chat window. No extra script for every partner.
+
+![A small team working together around laptops](https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=1200&q=80)
+
+## What merchants say they want
+
+Public threads keep saying the same thing.
+
+On r/shopify_growth one founder described a store with 18 apps. Each one solved a small problem. Together they slowed the store and made the backend confusing. The useful comment was not "install a better app." It was that nobody on the team could say what half the apps even did.
+
+On r/shopifyDev the top reply to a question about what merchants struggle with was the small daily stuff. Messy integrations. Too many apps doing half-jobs. The line that stuck: "Merchants don't want more tools they want ones that actually work together."
+
+Loyalty gets the same treatment. A merchant wrote up a points program nobody used because customers could not see a balance without logging in. "The program existed but was essentially invisible."
+
+None of that is a request for a fifteenth widget. It is a request for the paid context to show up where the shopper already is.
+
+## The feature: partners ride the on-page conversation
+
+ShopGuide integrations work because the agent already lives on the page. The partner data rides that same turn.
+
+The list on the [integrations page](https://blog.yourshopguide.com/integrations) is the list that exists today.
+
+| Partner | What you bought it for | What ShopGuide does with it | How you connect it |
+| --- | --- | --- | --- |
+| Shopify Catalog API | Products, stock, price | Live lookup of inventory, variants and price during the reply | Native, nothing to connect |
+| Klaviyo | Email and SMS | Captures the email, tags the profile, fires named chat events | Private API key in settings |
+| Judge.me | Verified reviews | Pulls a matching review and photo proof into the answer | API token in settings |
+| Rivyo | Reviews and UGC | Surfaces Rivyo proof inside the recommendation | API token in settings |
+| Smile.io | Points and VIP tiers | Reads live balance and tier so the agent can answer "how many points do I have?" | API token in settings |
+| Alia | Personalized incentives | Keeps the offer in context after the popup is gone | On when your polls are active |
+| Slack | Team handoff | Posts customer, cart and a transcript link | Incoming webhook URL |
+
+The merchant payoff is simple.
+
+The review that answers "does this run large" shows up in chat instead of on a tab the shopper never opens.
+
+Points become a sentence instead of a forgotten badge.
+
+A closed popup is not a dead offer.
+
+A human picks up with the transcript and cart instead of "please describe your issue."
+
+## How ShopGuide is integrated into Shopify
+
+Three connections. The partners only work because these three exist.
+
+**1. Theme block.** You add the ShopGuide Chat section in the theme editor. Launch messages, visibility and styling live in the app admin. One storefront surface.
+
+**2. Shopify Admin.** The dashboard sits in the Shopify admin sidebar. Home, analytics, chats, settings. Revenue attributed to chat sessions shows up there. There is no second login.
+
+**3. Catalog API at talk time.** The agent looks up products from Shopify's Catalog API during the conversation. Stock, variants, metafields. Partner context attaches to that same turn.
+
+Most partner pairings activate when both apps are installed. ShopGuide checks the published theme for app embeds it recognizes and badges them under "Looks like you use these." You still paste the key. It does not connect itself.
+
+## How to connect a partner
+
+Open ShopGuide in your Shopify admin. Go to Settings then the Integrations tab.
+
+Apps it can see on your store appear at the top with an On your store badge. Click Connect, paste the token or key, save.
+
+Klaviyo needs a private API key with the right scopes. Judge.me and Rivyo need their API tokens. Smile.io needs its token. Slack needs an incoming webhook URL. Alia works when the polls are active. You do not have to connect every one.
+
+The docs have the exact field names and where to find each token.
+
+## What it will not do
+
+ShopGuide reads the apps you already run. It does not replace them. It does not remove their scripts. Detection is heuristic. It can miss apps that do not leave a theme embed.
+
+If the review collection is empty the agent falls back to product details. Smile.io needs a logged-in shopper to show a balance. Klaviyo still owns the flows. Slack is one-way. The agent does not reply inside Slack.
+
+The Catalog API keeps stock accurate. It does not invent product facts that are not in the catalog.
+
+## A note on agentic commerce
+
+Harley Finkelstein, Shopify's president, has said agentic shopping is merit-based. "The products that will be found will be merit-based as opposed to ad-based. I think that is democracy. That will level the playing field."
+
+The on-page agent does the same job inside your own store. It reasons over the live catalog and the partner facts you already paid for. The shopper does not have to hunt for the review or the points balance. The conversation has them.
+
+That is the useful half of agentic commerce for a Shopify merchant today. The rest is still early.
+
+## Frequently Asked Questions
+
+**What Shopify app integrations does ShopGuide support?**
+
+Klaviyo, Judge.me, Rivyo, Smile.io, Alia and Slack, plus the native Catalog API. The current list is on the [integrations page](https://blog.yourshopguide.com/integrations).
+
+**Do I have to replace my current apps?**
+
+No. Keep the apps that already work. ShopGuide reads from them during the conversation.
+
+**How do I turn on a partner?**
+
+In ShopGuide go to Settings then Integrations. Paste the API key or token for the ones you run. Most activate when both apps are installed.
+
+**Does this slow the store?**
+
+ShopGuide is one theme block. The partners keep their own scripts. You are not adding a new script farm.
+
+**What if I only use two of them?**
+
+The agent is useful with any subset. A store on Judge.me and Klaviyo does not need Rivyo or Alia for the conversation to work.
+
+Install ShopGuide from the Shopify App Store, add the chat block to the theme, and confirm the catalog is connecting in the dashboard. The partners attach from there.

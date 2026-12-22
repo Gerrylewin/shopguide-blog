@@ -17,10 +17,10 @@ const ShopifyCTA = ({
   href = SHOPIFY_APP_STORE_URL,
 }: ShopifyCTAProps) => {
   return (
-    <div className="my-8 overflow-hidden rounded-xl border border-gray-200 bg-[#f6f6f7] shadow-sm dark:border-gray-800 dark:bg-gray-900">
+    <div className="my-8 overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)]">
       <div className="flex flex-col items-center p-6 sm:flex-row sm:p-8">
         <div className="mb-6 flex-shrink-0 sm:mr-8 sm:mb-0">
-          <div className="relative flex h-16 w-16 items-center justify-center rounded-lg bg-white p-2 shadow-sm dark:bg-gray-800">
+          <div className="relative flex h-16 w-16 items-center justify-center border border-[var(--sg-line)] bg-[var(--sg-bg)] p-2">
             <Image
               src="/static/images/blog/shopify-bag-only.svg"
               alt="Shopify"
@@ -33,10 +33,7 @@ const ShopifyCTA = ({
           <h3 className="mb-2 text-xl font-bold text-gray-900 dark:text-gray-100">{title}</h3>
           <p className="mb-6 text-gray-600 dark:text-gray-400">{description}</p>
           <div className="flex flex-wrap justify-center gap-4 sm:justify-start">
-            <Link
-              href={href}
-              className="inline-flex items-center rounded-md bg-[#008060] px-6 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-[#006e52] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#008060]"
-            >
+            <Link href={href} className="sg-btn inline-flex items-center px-6 py-2.5 text-sm">
               {buttonText}
               <svg className="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path
@@ -49,7 +46,7 @@ const ShopifyCTA = ({
             </Link>
             <div className="flex items-center text-sm font-medium text-gray-500">
               <svg
-                className="mr-1.5 h-5 w-5 text-[#008060]"
+                className="mr-1.5 h-5 w-5 text-[#2e9ab3]"
                 fill="currentColor"
                 viewBox="0 0 20 20"
               >

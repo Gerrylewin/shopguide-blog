@@ -58,7 +58,7 @@ export default function PostBanner({ content, next, prev, children }: LayoutProp
               {displayImage && (
                 <div className="w-full pb-8">
                   <Bleed>
-                    <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
+                    <div className="relative aspect-[16/9] w-full overflow-hidden border border-[var(--sg-line-strong)]">
                       <Image
                         src={displayImage}
                         alt={title}

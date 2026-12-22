@@ -12,7 +12,7 @@ export default function Footer() {
   const year = new Date().getFullYear()
 
   return (
-    <footer className="sg-footer mt-16 w-full rounded-t-[2.5rem] bg-[#2c9ab4] text-[rgba(255,255,255,0.92)]">
+    <footer className="sg-footer mt-10 w-full border-t border-[var(--sg-line-strong)] bg-[#2c9ab4] text-[rgba(255,255,255,0.92)]">
       <div className="mx-auto max-w-[120rem] px-4 pt-10 pb-[60px] sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 pb-16 md:grid-cols-3 md:gap-x-[clamp(2rem,4vw,3.5rem)] md:gap-y-12">
           {footerColumns.map((col) => (
@@ -36,6 +36,17 @@ export default function Footer() {
                   </li>
                 ))}
               </ul>
+              {col.button && (
+                <a
+                  href={col.button.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-sg-cta="footer-free-audit"
+                  className="mt-6 inline-flex min-h-11 items-center bg-white px-6 text-[0.95rem] font-semibold text-[#1f7a8c] no-underline transition hover:bg-white/90 hover:text-[#1f7a8c]"
+                >
+                  {col.button.label}
+                </a>
+              )}
             </div>
           ))}
         </div>
