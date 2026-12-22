@@ -1,3 +1,8 @@
+## 2026-12-18 - Blog copy is not a 10,000+ catalog pitch
+
+**Learning:** After titles were rewritten, posts still repeated `10,000+` / `5,000+` / `50,000+` catalog-size language in summaries, callouts, body, FAQs, and CTAs. That made ShopGuide sound like it was only for huge stores.
+**Action:** Write body copy for stores of all sizes. Do not litter posts with the same round catalog-size boast. Keep real case-study sizes, platform limits, and specific factual figures. Follow `.Jules/blog-copy.md`. Do not add a CI check that flags legitimate numbers.
+
 ## 2026-11-30 - Blog titles are not a template
 
 **Learning:** Posts kept shipping with the same AI title shape ("The 'X' Bottleneck/Crisis/Dilemma: Why N+ SKU ... Are Switching to..." and the later "Spec and Spec: The Industry Bottleneck" variant). Nothing in the repo forbade it, so the pattern regenerated on every new post.

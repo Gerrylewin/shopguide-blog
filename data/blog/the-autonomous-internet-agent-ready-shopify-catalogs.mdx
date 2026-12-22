@@ -13,7 +13,7 @@ callout: 'The internet was built for humans clicking through websites, but the n
 
 For decades, the internet operated on a simple assumption: the main actor was a person sitting in front of a screen. They browsed collections, filled out forms, and clicked through checkout. But that assumption is breaking. We are entering the era of the **Autonomous Internet**, where AI agents are becoming the predominant actors, discovering products and completing purchases on behalf of humans.
 
-For a Shopify merchant with 10,000+ SKUs, this isn't just a technical curiosity—it's a fundamental shift in how your warehouse connects to the world. If your catalog is only optimized for human eyes and keyword-based search bars, it is effectively invisible to the coming wave of autonomous buyers.
+For a Shopify merchant whose products are hard to find from a keyword search, this isn't just a technical curiosity. It's a fundamental shift in how your warehouse connects to the world. If your catalog is only optimized for human eyes and keyword-based search bars, it is effectively invisible to the coming wave of autonomous buyers.
 
 ## The Shift Toward Autonomous Actors
 
@@ -43,7 +43,7 @@ The following table outlines the architectural differences between a store built
 | Name / Entity             | Description                                         | Key Features                                                                 | Use Case                         | Why It Matters for AI / Automation                                      |
 | :------------------------ | :-------------------------------------------------- | :--------------------------------------------------------------------------- | :------------------------------- | :---------------------------------------------------------------------- |
 | **Human-Centric Catalog** | Optimized for visual browsing and keyword matching. | Hierarchical menus, literal titles.                                          | Manual shopper discovery.        | Low signal; creates "Inventory Shadow" for complex queries.             |
-| **Agent-Ready Catalog**   | Optimized for programmatic reasoning and intent.    | Rich metafields, semantic indexing.                                          | Autonomous agent discovery.      | High signal; allows agents to find the "Long Tail" of 10,000+ SKUs.     |
+| **Agent-Ready Catalog**   | Optimized for programmatic reasoning and intent.    | Rich metafields, semantic indexing.                                          | Autonomous agent discovery.      | High signal; allows agents to find the long tail of the catalog.        |
 | **Keyword Search (BM25)** | Character-based matching system.                    | Token-matching, relevance scores.                                            | Finding exact known items.       | Too literal; fails at natural language reasoning.                       |
 | **Semantic Discovery**    | Meaning-based matching using vector embeddings.     | Contextual mapping, intent recognition.                                      | Vague or technical queries.      | Eliminates the "Literalism Tax" that blocks conversion.                 |
 | **Shopify Catalog API**   | Programmatic source of truth for the product graph. | [Real-time inventory](/blog/shopify-catalog-api-large-inventory-management). | Machine-readable catalog access. | The primary interface for agents to "read" your store without scraping. |
@@ -73,7 +73,7 @@ The autonomous internet is already here. The question is: can the agents find yo
 An agent-ready catalog is one where product data is structured and accessible in a way that AI agents can reason over it. This includes having rich metafields, real-time inventory sync via the Shopify Catalog API, and a semantic discovery layer that understands customer intent rather than just matching keywords.
 
 **Why is agentic commerce important for high-SKU stores?**
-In stores with 10,000+ SKUs, traditional navigation (filters and categories) often becomes overwhelming for humans, leading to 'Inventory Shadow.' Agents can process these massive datasets instantly, matching specific, complex needs to the right products without the user ever having to scroll through a 'Load More' button.
+As a store's catalog grows, traditional navigation (filters and categories) often becomes overwhelming for humans, leading to 'Inventory Shadow.' Agents can process the catalog instantly, matching specific, complex needs to the right products without the user ever having to scroll through a 'Load More' button. That helps a specialty shop as well as a larger warehouse.
 
 **How does ShopGuide help with the 'Literalism Tax'?**
 The Literalism Tax is the revenue lost when customers use natural language but your search bar only understands exact keywords. ShopGuide uses semantic vector search to understand the _meaning_ behind a query, ensuring that 'Agent-Ready' stores capture the 30% of revenue typically lost to search abandonment.
