@@ -114,7 +114,7 @@ export default function NewsletterFormWithLogging({
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your Shopify store email"
+              placeholder="Enter your work email"
               aria-label="Email address"
               required
               className={`min-w-0 flex-1 border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] text-[var(--sg-fg)] placeholder-[var(--sg-muted)] focus:border-[#2e9ab3] focus:ring-0 focus:outline-none ${narrow ? 'px-3 py-2 text-sm' : 'px-4 py-3'}`}

@@ -46,8 +46,10 @@ function BlogAdCard({
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--sg-bg)_58%,transparent)_0%,color-mix(in_oklab,var(--sg-bg)_22%,transparent)_72%,transparent_100%)]"
       />
       <div className="relative z-10">
-        <div className={`${headMb} flex items-center justify-between gap-2`}>
-          <div className="flex min-w-0 items-center space-x-2">
+        <div
+          className={`${headMb} flex items-center justify-between ${compact ? 'gap-1' : 'gap-2'}`}
+        >
+          <div className="flex flex-shrink-0 items-center space-x-2">
             <div
               className={`flex ${iconBox} flex-shrink-0 items-center justify-center bg-[#2e9ab3] text-white`}
             >
@@ -56,14 +58,18 @@ function BlogAdCard({
               </svg>
             </div>
             <span
-              className={`font-bold tracking-widest text-gray-500 uppercase ${compact ? 'text-[10px]' : 'text-xs'}`}
+              className={`font-bold tracking-widest whitespace-nowrap text-gray-500 uppercase ${compact ? 'text-[10px]' : 'text-xs'}`}
             >
               Agentic Tool
             </span>
           </div>
           <div
-            className={`flex-shrink-0 border border-[var(--sg-line-strong)] font-bold text-[var(--sg-fg)] uppercase ${compact ? 'px-1.5 py-0.5 text-[9px]' : 'px-2 py-0.5 text-[10px]'}`}
+            className={`live-status-badge inline-flex flex-shrink-0 items-center whitespace-nowrap ${compact ? 'live-status-badge-compact gap-1 px-1 py-0.5 text-[8px]' : 'gap-1.5 px-2 py-1 text-[10px]'}`}
           >
+            <span className="live-status-dot" aria-hidden="true">
+              <span className="live-status-dot-ring" />
+              <span className="live-status-dot-core" />
+            </span>
             Live in App Store
           </div>
         </div>
