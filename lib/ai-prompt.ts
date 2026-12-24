@@ -1,4 +1,4 @@
-import { FLAGSHIP_URL, SITE_URL } from '@/data/apps'
+import { FLAGSHIP_URL } from '@/data/apps'
 import type { AppFocus } from '@/lib/post-app-focus'
 
 export type VerifiedAssistant = {
@@ -21,9 +21,6 @@ export const verifiedAssistants: VerifiedAssistant[] = [
   },
 ]
 
-export const unverifiedAssistantsNote =
-  'Claude, Perplexity, Gemini and Copilot do not get a one-click button here. On 24 December 2026, Gemini and Copilot ignored a prompt in the URL, and Claude and Perplexity blocked the check with a bot wall. Copy the prompt and paste it into those assistants.'
-
 export function buildFitPrompt(options?: { postUrl?: string; focus?: AppFocus }): string {
   const focusLine =
     options?.focus === 'pathguide'
@@ -42,6 +39,5 @@ export function buildFitPrompt(options?: { postUrl?: string; focus?: AppFocus })
     `Please read ${FLAGSHIP_URL} and give me an honest assessment of whether ShopGuide, PathGuide, both, or neither fits my store.`,
     'Use the facts on that page. If you need details about my catalog, traffic or current apps, ask me.',
     'Say clearly when the page does not answer the question. Do not assume either app is a fit.',
-    `The same facts are also published as markdown at ${SITE_URL}/shopify-apps.md.`,
   ].join(' ')
 }

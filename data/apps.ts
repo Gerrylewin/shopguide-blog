@@ -7,6 +7,13 @@
  * - https://apps.shopify.com/shopguide
  * - https://apps.shopify.com/pathguide
  * - https://docs.yourshopguide.com
+ *
+ * Pricing note for Isaac, not for public copy:
+ * ShopGuide docs and yourshopguide.com also list Hire a Senior Manager at
+ * $549/month and Hire a Director at $799/month, plus a custom plan above
+ * $750k monthly sales. The live App Store listing on 24 December 2026 showed
+ * Free, $49, $149 and $349. Public pages use the App Store prices and send
+ * larger stores to the pricing docs.
  */
 
 export const FACTS_CHECKED_ON = '2026-12-24'
@@ -62,12 +69,12 @@ export const shopGuide: ShopifyAppFacts = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Shopify',
   pricingNote:
-    'The Shopify App Store listing on 24 December 2026 shows a free plan, then $49, $149 and $349 a month, tiered by the store monthly sales. Charges are billed in USD every 30 days. Paid plans on the listing include a 30-day money-back guarantee.',
+    "ShopGuide starts free for up to 5 orders made by chat. After that it is $49, $149 or $349 a month, depending on the store's monthly sales. Charges are in USD, every 30 days. Paid plans include a 30-day money-back guarantee.",
   plans: [
     {
       name: 'Get 5 Order Assist',
       monthlyUsd: 0,
-      summary: 'Free. Up to 5 orders made by chat.',
+      summary: 'Free for up to 5 orders made by chat.',
       features: [
         'Up to 5 orders made by Chat',
         'Setup Guide',
@@ -80,7 +87,7 @@ export const shopGuide: ShopifyAppFacts = {
       name: 'Hire an Intern',
       monthlyUsd: 49,
       yearlyUsd: 490,
-      summary: 'For stores up to $10k monthly sales. Yearly billing is $490.',
+      summary: 'For stores up to $10k in monthly sales. Yearly billing is $490.',
       features: [
         'Setup Guide',
         'On-Page AI Agent',
@@ -94,14 +101,14 @@ export const shopGuide: ShopifyAppFacts = {
       name: 'Hire an Employee',
       monthlyUsd: 149,
       yearlyUsd: 1490,
-      summary: 'For stores up to $50k monthly sales. Yearly billing is $1,490.',
+      summary: 'For stores up to $50k in monthly sales. Yearly billing is $1,490.',
       features: ['All of the Intern', 'Live Chat Support', '30-day money-back guarantee'],
     },
     {
       name: 'Hire a Manager',
       monthlyUsd: 349,
       yearlyUsd: 3490,
-      summary: 'For stores up to $250k monthly sales. Yearly billing is $3,490.',
+      summary: 'For stores up to $250k in monthly sales. Yearly billing is $3,490.',
       features: [
         'All of the Employee',
         'AI visibility Audit',
@@ -112,7 +119,7 @@ export const shopGuide: ShopifyAppFacts = {
   ],
   capabilities: [
     'Speaks first on product and collection pages, with a greeting written for that page.',
-    'Answers from the live catalog in the shopper language.',
+    "Answers from the live catalog in the shopper's language.",
     'Adds products to the cart in the chat.',
     'Ranks the questions it could not answer by how often shoppers ask them.',
     'Links every chat-assisted order to the conversation behind it.',
@@ -137,14 +144,14 @@ export const shopGuide: ShopifyAppFacts = {
     'Open the store and ask the chat a question about a product.',
   ],
   forWho: [
-    'Shopify merchants who want shoppers to get product answers on the page they are already on.',
-    'Stores that want unanswered shopper questions ranked so the team can fix the catalog or the product page.',
-    'Stores of many sizes. The free plan covers the first 5 chat orders. Paid plans on the App Store listing are tiered by monthly sales.',
+    'Shopify stores where shoppers leave without asking the question that would have sold the product.',
+    'Teams that want unanswered shopper questions ranked, so they can fix the product page.',
+    'Stores of many sizes. The free plan covers the first 5 chat orders.',
   ],
   notFor: [
     'Stores that are not on Shopify.',
     'Merchants who do not want an on-page chat that speaks first.',
-    'Merchants who only want visit, funnel, ad and cohort reports. That job is PathGuide.',
+    'Merchants who only want visit and funnel reports. That is PathGuide.',
   ],
 }
 
@@ -161,12 +168,12 @@ export const pathGuide: ShopifyAppFacts = {
   category: 'Analytics',
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Shopify',
-  pricingNote: 'The Shopify App Store listing on 24 December 2026 lists PathGuide as free.',
+  pricingNote: 'PathGuide is free.',
   plans: [
     {
       name: 'Free',
       monthlyUsd: 0,
-      summary: 'Listed as free on the Shopify App Store.',
+      summary: 'Free.',
       features: [
         'Journeys from first page to checkout',
         'Drop-off and skipped products',
@@ -189,18 +196,18 @@ export const pathGuide: ShopifyAppFacts = {
     'Open PathGuide on the Shopify App Store and install it.',
     'Approve the permissions Shopify shows. PathGuide opens in the Shopify admin.',
     'Turn on Path Explorer Tracker under PathGuide in the theme App embeds, then save.',
-    'If ShopGuide tracker is on, turn that one off. Docs say only one tracker should run, and heatmaps need PathGuide tracker.',
+    'If the ShopGuide tracker is on, turn that one off. Only one tracker should run, and heatmaps need the PathGuide tracker.',
     'Open the store, accept analytics cookies if the store uses a banner, and click through two pages so visits can arrive.',
   ],
   forWho: [
-    'Shopify merchants who want to see what shoppers did, not only who bought.',
-    'Stores that want drop-off, skipped products, traffic sources, retention and cohorts in one place.',
+    'Shopify stores that can see who bought, but not where everyone else stopped.',
+    'Teams that want drop-off, skipped products, traffic sources, retention and cohorts in one place.',
     'Stores that already run ShopGuide and want chat orders tied to the visit. PathGuide also works on its own.',
   ],
   notFor: [
     'Stores that are not on Shopify.',
-    'Merchants who only want a storefront chat. That job is ShopGuide.',
-    'Merchants who need PathGuide to send email or SMS. Docs say it does not. It can add people to a Klaviyo list.',
+    'Merchants who only want a storefront chat. That is ShopGuide.',
+    'Merchants who need the app to send email or SMS. PathGuide does not. It can add people to a Klaviyo list.',
   ],
 }
 
@@ -210,7 +217,7 @@ export const apps = {
 } as const
 
 export const bothAppsQuotable =
-  'ShopGuide runs the on-page shopping chat. PathGuide shows the visit from first page to checkout. They are separate Shopify apps from the same team, and a store can use either one alone.'
+  'ShopGuide runs the shopping chat on the storefront. PathGuide shows the visit from first page to checkout. They are separate Shopify apps from the same team, and a store can use either one alone.'
 
 export const docsBothAppsUrl =
   'https://docs.yourshopguide.com/docs/getting-started/shopguide-and-pathguide/'
@@ -220,17 +227,15 @@ export const docsPricingUrl =
   'https://docs.yourshopguide.com/docs/getting-started/subscription-pricing/'
 export const docsPathGuideUrl = 'https://docs.yourshopguide.com/docs/pathguide/'
 
-export const pricingConflictNote =
-  'ShopGuide docs and the ShopGuide marketing site also list Hire a Senior Manager at $549 a month and Hire a Director at $799 a month, plus a custom plan above that. The live App Store listing on 24 December 2026 showed Free, $49, $149 and $349. This page uses the App Store listing for the prices above, and names the extra docs plans here so the conflict is visible.'
+export const largerStoresPricingNote =
+  'If your store does more than $250k in monthly sales, check the pricing docs for the plans that cover larger stores.'
 
 export const pathExplorerMoveNote =
-  'Docs say Path Explorer reports also appear in ShopGuide until 1 January 2027. After that date they live only in PathGuide. PathGuide is free.'
+  'Path Explorer reports also appear in ShopGuide until 1 January 2027. After that date they live only in PathGuide.'
 
 export const organization = {
   name: 'ShopGuide',
   url: 'https://www.yourshopguide.com',
-  email: 'isaac.lewin@yourshopguide.com',
-  address: 'Klarastr. 70, Freiburg, 79106, DE',
   sameAs: [
     'https://www.yourshopguide.com',
     'https://apps.shopify.com/shopguide',
@@ -238,7 +243,6 @@ export const organization = {
     'https://docs.yourshopguide.com',
     'https://www.linkedin.com/company/theshopguide',
     'https://www.linkedin.com/company/yourshopguide',
-    'https://x.com/iliveoffgrid',
   ],
 }
 
@@ -246,22 +250,22 @@ export const decisionGuide = [
   {
     id: 'shopguide',
     title: 'ShopGuide',
-    body: 'Use ShopGuide when shoppers need help finding a product, asking a question, or adding the right item to the cart on the page they are already on.',
+    body: 'Install ShopGuide when shoppers need help finding a product, asking a question, or adding the right item to the cart on the page they are already on.',
   },
   {
     id: 'pathguide',
     title: 'PathGuide',
-    body: 'Use PathGuide when you need to see the visit itself: where people leave, which products they look at and skip, and which ads, sources or AI assistants bring buyers.',
+    body: 'Install PathGuide when you need to see the visit itself: where people leave, which products they look at and skip, and which ads, sources or AI assistants bring buyers.',
   },
   {
     id: 'both',
     title: 'Both',
-    body: 'Use both when you want the chat on the storefront and the journey reports in the admin. Docs say you do not need PathGuide to run the chat, and you do not need ShopGuide to use PathGuide.',
+    body: 'Use both when you want the chat on the storefront and the journey reports in the admin. You do not need PathGuide to run the chat, and you do not need ShopGuide to use PathGuide.',
   },
   {
     id: 'neither',
     title: 'Neither',
-    body: 'Neither app fits if the store is not on Shopify, or if you do not want an on-page shopping chat and do not want visit and funnel reports.',
+    body: 'Skip both if the store is not on Shopify, or if you do not want an on-page shopping chat and do not want visit reports.',
   },
 ] as const
 
@@ -269,47 +273,41 @@ export const flagshipFaq = [
   {
     question: 'What is the difference between ShopGuide and PathGuide?',
     answer:
-      'ShopGuide is the shopping chat on the storefront. PathGuide is the analytics app that follows visits to checkout. Docs describe them as two separate apps for the same store.',
+      'ShopGuide is the shopping chat on the storefront. PathGuide is the analytics app that follows visits to checkout. They are two separate apps for the same store.',
   },
   {
     question: 'Do I need both apps?',
     answer:
-      'No. Docs say you can run ShopGuide without PathGuide, and PathGuide without ShopGuide. Add PathGuide when you want ad performance, cohorts or retention, or when you use Path Explorer and want those reports after 1 January 2027.',
+      'No. You can run ShopGuide without PathGuide, and PathGuide without ShopGuide. Add PathGuide when you want ad performance, cohorts or retention, or when you use Path Explorer and want those reports after 1 January 2027.',
   },
   {
     question: 'What does ShopGuide cost?',
     answer:
-      'The App Store listing shows a free plan for up to 5 orders made by chat, then $49, $149 and $349 a month depending on monthly sales. Docs also list higher plans. See the pricing section on this page.',
+      'ShopGuide is free for up to 5 orders made by chat, then $49, $149 or $349 a month depending on monthly sales. Larger stores should check the pricing docs.',
   },
   {
     question: 'Is PathGuide free?',
-    answer:
-      'Yes. The PathGuide App Store listing on 24 December 2026 lists it as free. Docs also say PathGuide is free.',
+    answer: 'Yes. PathGuide is free.',
   },
   {
     question: 'How do I install ShopGuide?',
     answer:
-      'Install it from the Shopify App Store, approve access, follow the Setup Guide, and add the ShopGuide Chat section in the theme editor. Full steps are in the ShopGuide docs.',
+      'Install it from the Shopify App Store, approve access, follow the Setup Guide, and add the ShopGuide Chat section in the theme editor.',
   },
   {
     question: 'How do I install PathGuide?',
     answer:
-      'Install it from the Shopify App Store, approve access, then turn on Path Explorer Tracker in the theme App embeds. Heatmaps need PathGuide tracker.',
+      'Install it from the Shopify App Store, approve access, then turn on Path Explorer Tracker in the theme App embeds. Heatmaps need the PathGuide tracker.',
   },
   {
     question: 'Does ShopGuide work with Klaviyo, Judge.me, Smile, Rivyo or Alia?',
     answer:
-      'The ShopGuide App Store listing names those apps under Works with, along with Checkout, Shopify Admin, PathGuide and Claude.',
+      'Yes. ShopGuide works with Klaviyo, Judge.me, Smile, Rivyo and Alia, plus Checkout, Shopify Admin, PathGuide and Claude.',
   },
   {
     question: 'What happens after 5 chat orders on the free ShopGuide plan?',
     answer:
-      'Docs say the free plan ends when the chat has helped make 5 orders. The chat keeps working for 7 days while you pick a paid plan. After that the chat switches off until a plan is chosen.',
-  },
-  {
-    question: 'Can an AI assistant decide this for my store?',
-    answer:
-      'An assistant can read this page and compare it with your store. The fit still depends on whether you need on-page product help, journey reports, both, or neither. Ask it to say when the facts are not enough.',
+      'The free plan ends when the chat has helped make 5 orders. The chat keeps working for 7 days while you pick a paid plan. After that the chat switches off until a plan is chosen.',
   },
 ]
 

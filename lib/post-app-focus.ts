@@ -60,3 +60,18 @@ export function appFocusLabel(focus: AppFocus): string {
     }
   }
 }
+
+export function appFocusHeading(focus: AppFocus): string {
+  switch (focus) {
+    case 'shopguide':
+      return 'Get shoppers talking on the product page'
+    case 'pathguide':
+      return 'See where every visit stopped'
+    case 'both':
+      return 'Talk to shoppers, then see where they stopped'
+    default: {
+      const exhaustive: never = focus
+      return exhaustive
+    }
+  }
+}

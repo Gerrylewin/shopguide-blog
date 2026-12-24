@@ -17,24 +17,24 @@ import {
   docsPathGuideUrl,
   docsPricingUrl,
   flagshipFaq,
+  largerStoresPricingNote,
   organization,
   pathExplorerMoveNote,
   pathGuide,
-  pricingConflictNote,
   shopGuide,
 } from '@/data/apps'
 import { genPageMetadata } from 'app/seo'
 
 export const metadata: Metadata = {
   ...genPageMetadata({
-    title: 'ShopGuide and PathGuide for Shopify stores',
+    title: 'Most shoppers leave without a word',
     description:
-      'Which Shopify app fits: ShopGuide for on-page shopping chat, PathGuide for customer journeys, both, or neither. Pricing, install steps, and limits.',
+      'ShopGuide gets shoppers talking on the product page. PathGuide shows where every visit stopped. Free to start on Shopify.',
   }),
   alternates: {
     canonical: FLAGSHIP_PATH,
     types: {
-      'text/markdown': `${FLAGSHIP_URL.replace('https://blog.yourshopguide.com', '')}.md`,
+      'text/markdown': '/shopify-apps.md',
     },
   },
 }
@@ -67,8 +67,6 @@ export default function ShopifyAppsPage() {
         '@type': 'Organization',
         name: organization.name,
         url: organization.url,
-        email: organization.email,
-        address: organization.address,
         sameAs: organization.sameAs,
       },
       softwareApplicationJson(shopGuide, 'flagship'),
@@ -105,43 +103,103 @@ export default function ShopifyAppsPage() {
 
       <header className="relative overflow-hidden border-b border-[var(--sg-line-strong)]">
         <BinaryFlowOverlay accentColor="#2e9ab3" canvasClassName="opacity-50 dark:opacity-60" />
-        <div className="relative z-10 grid md:grid-cols-[minmax(0,1.2fr)_minmax(240px,0.8fr)]">
-          <div className="border-b border-[var(--sg-line)] px-5 py-10 md:border-r md:border-b-0 md:px-8">
-            <p className="sg-kicker mb-3">Shopify apps</p>
-            <h1 className="font-heading text-4xl font-extrabold tracking-tight text-[var(--sg-fg)] md:text-5xl">
-              ShopGuide helps the shopper. PathGuide shows the visit.
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--sg-fg)]">
-              {bothAppsQuotable}
-            </p>
-            <p className="mt-4 text-sm text-[var(--sg-muted)]">
-              Facts last checked {FACTS_CHECKED_LABEL}. Sources: the live Shopify App Store listings
-              and docs.yourshopguide.com.
-            </p>
+        <div className="relative z-10 px-5 py-10 md:px-8 md:py-14">
+          <p className="sg-kicker mb-3">For Shopify stores</p>
+          <h1 className="font-heading max-w-4xl text-4xl font-extrabold tracking-tight text-[var(--sg-fg)] md:text-6xl">
+            Most shoppers leave without a word. ShopGuide gets them talking.
+          </h1>
+          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-[var(--sg-fg)] md:text-xl">
+            PathGuide shows where every visit stopped. Two apps. Use one, or both.
+          </p>
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--sg-muted)]">
+            {bothAppsQuotable}
+          </p>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <div className="border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] p-4">
+              <p className="text-sm font-semibold text-[var(--sg-fg)]">
+                ShopGuide. Free for up to 5 orders made by chat.
+              </p>
+              <TrackedAppStoreLink
+                href={appStoreUrl('shopguide', 'flagship')}
+                app="shopguide"
+                surface="flagship"
+                className="sg-btn mt-3 flex w-full px-4 py-3 text-xs"
+              >
+                Install ShopGuide
+              </TrackedAppStoreLink>
+            </div>
+            <div className="border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] p-4">
+              <p className="text-sm font-semibold text-[var(--sg-fg)]">PathGuide. Free.</p>
+              <TrackedAppStoreLink
+                href={appStoreUrl('pathguide', 'flagship')}
+                app="pathguide"
+                surface="flagship"
+                className="sg-btn-ghost mt-3 flex w-full px-4 py-3 text-xs"
+              >
+                Install PathGuide
+              </TrackedAppStoreLink>
+            </div>
           </div>
-          <div className="flex flex-col justify-center gap-3 px-5 py-8 md:px-8">
-            <TrackedAppStoreLink
-              href={appStoreUrl('shopguide', 'flagship')}
-              app="shopguide"
-              surface="flagship"
-              className="sg-btn px-4 py-3 text-xs"
-            >
-              Install ShopGuide
-            </TrackedAppStoreLink>
-            <TrackedAppStoreLink
-              href={appStoreUrl('pathguide', 'flagship')}
-              app="pathguide"
-              surface="flagship"
-              className="sg-btn-ghost px-4 py-3 text-xs"
-            >
-              Install PathGuide
-            </TrackedAppStoreLink>
-            <Link href="/shopify-apps.md" className="text-sm text-[#2e9ab3] underline">
-              Markdown version of this page
+          <p className="mt-4 text-sm text-[var(--sg-muted)]">
+            Facts checked {FACTS_CHECKED_LABEL}.{' '}
+            <Link href="/shopify-apps.md" className="text-[#2e9ab3] underline">
+              Markdown version
             </Link>
-          </div>
+          </p>
         </div>
       </header>
+
+      <section className="grid border-b border-[var(--sg-line-strong)] md:grid-cols-2">
+        <div className="border-b border-[var(--sg-line)] px-5 py-8 md:border-r md:border-b-0 md:px-8">
+          <p className="sg-kicker mb-2">Example</p>
+          <h2 className="font-heading text-2xl font-extrabold text-[var(--sg-fg)]">
+            A shopper asks. The chat answers.
+          </h2>
+          <div className="mt-5 space-y-3">
+            <div className="border border-[var(--sg-line)] p-3">
+              <p className="text-xs font-semibold tracking-[0.12em] text-[var(--sg-muted)] uppercase">
+                Shopper
+              </p>
+              <p className="mt-1 text-sm text-[var(--sg-fg)]">Is this jacket waterproof?</p>
+            </div>
+            <div className="border border-[#2e9ab3] p-3">
+              <p className="text-xs font-semibold tracking-[0.12em] text-[#2e9ab3] uppercase">
+                ShopGuide
+              </p>
+              <p className="mt-1 text-sm text-[var(--sg-fg)]">
+                It is rated for rain. Want me to add your size to the cart?
+              </p>
+            </div>
+          </div>
+          <p className="mt-3 text-sm text-[var(--sg-muted)]">
+            Example only. The live chat answers from that store&apos;s catalog.
+          </p>
+        </div>
+        <div className="px-5 py-8 md:px-8">
+          <p className="sg-kicker mb-2">Example</p>
+          <h2 className="font-heading text-2xl font-extrabold text-[var(--sg-fg)]">
+            A visit that stopped before checkout
+          </h2>
+          <ol className="mt-5 space-y-0">
+            {['Home page', 'Collection', 'Product page', 'Left the store'].map((step, index) => (
+              <li key={step} className="flex items-stretch gap-3">
+                <div className="flex w-6 flex-col items-center">
+                  <span className="mt-1 h-3 w-3 border border-[var(--sg-line-strong)] bg-[#2e9ab3]" />
+                  {index < 3 ? <span className="w-px flex-1 bg-[var(--sg-line-strong)]" /> : null}
+                </div>
+                <p
+                  className={`pb-4 text-sm ${index === 3 ? 'font-semibold text-[var(--sg-fg)]' : 'text-[var(--sg-muted)]'}`}
+                >
+                  {step}
+                </p>
+              </li>
+            ))}
+          </ol>
+          <p className="text-sm text-[var(--sg-muted)]">
+            Example only. PathGuide draws this from the store&apos;s own visits.
+          </p>
+        </div>
+      </section>
 
       <div className="grid gap-0 border-b border-[var(--sg-line-strong)] md:grid-cols-2">
         <section className="border-b border-[var(--sg-line)] px-5 py-8 md:border-r md:border-b-0 md:px-8">
@@ -189,6 +247,18 @@ export default function ShopifyAppsPage() {
           <p className="mt-2 text-sm leading-relaxed text-[var(--sg-muted)]">
             {shopGuide.worksWith.join(', ')}.
           </p>
+          <h3 className="font-heading mt-6 text-lg font-bold">Who it is for</h3>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+            {shopGuide.forWho.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <h3 className="font-heading mt-6 text-lg font-bold">Not a fit if</h3>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--sg-muted)]">
+            {shopGuide.notFor.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
         <div className="px-5 py-8 md:px-8">
           <h2 className="font-heading text-2xl font-extrabold text-[var(--sg-fg)]">
@@ -206,13 +276,25 @@ export default function ShopifyAppsPage() {
           <p className="mt-4 text-sm leading-relaxed text-[var(--sg-muted)]">
             {pathExplorerMoveNote}
           </p>
+          <h3 className="font-heading mt-6 text-lg font-bold">Who it is for</h3>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
+            {pathGuide.forWho.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <h3 className="font-heading mt-6 text-lg font-bold">Not a fit if</h3>
+          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--sg-muted)]">
+            {pathGuide.notFor.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
         </div>
       </section>
 
       <section className="border-b border-[var(--sg-line-strong)] px-5 py-8 md:px-8">
         <p className="sg-kicker mb-2">Pricing</p>
         <h2 className="font-heading text-3xl font-extrabold text-[var(--sg-fg)]">
-          Current App Store prices
+          Start free. Then pay by store size.
         </h2>
         <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--sg-muted)]">
           {shopGuide.pricingNote} {pathGuide.pricingNote}
@@ -244,9 +326,9 @@ export default function ShopifyAppsPage() {
           </div>
         </div>
         <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[var(--sg-fg)]">
-          {pricingConflictNote}{' '}
+          {largerStoresPricingNote}{' '}
           <a href={docsPricingUrl} className="text-[#2e9ab3] underline">
-            Plans and pricing in the docs
+            Pricing docs
           </a>
           .
         </p>
@@ -262,7 +344,7 @@ export default function ShopifyAppsPage() {
           </ol>
           <p className="mt-4 text-sm">
             <a href={docsInstallShopGuideUrl} className="text-[#2e9ab3] underline">
-              ShopGuide install docs
+              ShopGuide install guide
             </a>
           </p>
         </div>
@@ -275,46 +357,13 @@ export default function ShopifyAppsPage() {
           </ol>
           <p className="mt-4 text-sm">
             <a href={docsPathGuideUrl} className="text-[#2e9ab3] underline">
-              PathGuide docs
+              PathGuide guide
             </a>
             {' · '}
             <a href={docsBothAppsUrl} className="text-[#2e9ab3] underline">
               How the two apps fit together
             </a>
           </p>
-        </div>
-      </section>
-
-      <section className="grid border-b border-[var(--sg-line-strong)] md:grid-cols-2">
-        <div className="border-b border-[var(--sg-line)] px-5 py-8 md:border-r md:border-b-0 md:px-8">
-          <h2 className="font-heading text-2xl font-extrabold">Not a fit if</h2>
-          <h3 className="mt-4 font-semibold">ShopGuide</h3>
-          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
-            {shopGuide.notFor.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <h3 className="mt-4 font-semibold">PathGuide</h3>
-          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
-            {pathGuide.notFor.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="px-5 py-8 md:px-8">
-          <h2 className="font-heading text-2xl font-extrabold">Who it is for</h2>
-          <h3 className="mt-4 font-semibold">ShopGuide</h3>
-          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
-            {shopGuide.forWho.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-          <h3 className="mt-4 font-semibold">PathGuide</h3>
-          <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-relaxed">
-            {pathGuide.forWho.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
         </div>
       </section>
 
@@ -327,7 +376,7 @@ export default function ShopifyAppsPage() {
       </section>
 
       <section className="px-5 py-8 md:px-8">
-        <h2 className="font-heading text-2xl font-extrabold">Links and sources</h2>
+        <h2 className="font-heading text-2xl font-extrabold">Links</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed">
           <li>
             <a href={shopGuide.listingUrl} className="text-[#2e9ab3] underline">
@@ -367,10 +416,7 @@ export default function ShopifyAppsPage() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 text-sm text-[var(--sg-muted)]">
-          Facts last checked {FACTS_CHECKED_LABEL}. Developer address on the App Store listings:{' '}
-          {organization.address}.
-        </p>
+        <p className="mt-6 text-sm text-[var(--sg-muted)]">Facts checked {FACTS_CHECKED_LABEL}.</p>
       </section>
     </>
   )

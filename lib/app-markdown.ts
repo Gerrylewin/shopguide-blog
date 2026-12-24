@@ -11,14 +11,13 @@ import {
   docsPathGuideUrl,
   docsPricingUrl,
   flagshipFaq,
+  largerStoresPricingNote,
   organization,
   pathExplorerMoveNote,
   pathGuide,
-  pricingConflictNote,
   shopGuide,
 } from '@/data/apps'
-import { appFocusForTags, appFocusLabel, type AppFocus } from '@/lib/post-app-focus'
-import { buildFitPrompt } from '@/lib/ai-prompt'
+import { appFocusForTags, appFocusHeading, type AppFocus } from '@/lib/post-app-focus'
 
 type PostLike = {
   title: string
@@ -49,11 +48,13 @@ export function flagshipMarkdown(): string {
   const faq = flagshipFaq.map((item) => `### ${item.question}\n\n${item.answer}`).join('\n\n')
   const decisions = decisionGuide.map((item) => `### ${item.title}\n\n${item.body}`).join('\n\n')
 
-  return `# ShopGuide and PathGuide for Shopify merchants
+  return `# Most shoppers leave without a word. ShopGuide gets them talking.
 
 > ${bothAppsQuotable}
 
-Facts last checked: ${FACTS_CHECKED_LABEL}
+PathGuide shows where every visit stopped.
+
+Facts checked: ${FACTS_CHECKED_LABEL}
 
 HTML version: ${FLAGSHIP_URL}
 
@@ -66,7 +67,7 @@ ${shopGuide.listingSummary}
 App Store: ${shopGuide.listingUrl}
 Docs: ${shopGuide.docsUrl}
 
-### Capabilities
+### What it does
 
 ${shopGuide.capabilities.map((item) => `- ${item}`).join('\n')}
 
@@ -80,9 +81,7 @@ ${shopGuide.pricingNote}
 
 ${planLines('shopguide')}
 
-${pricingConflictNote}
-
-Docs pricing: ${docsPricingUrl}
+${largerStoresPricingNote} ${docsPricingUrl}
 
 ### Install
 
@@ -107,7 +106,7 @@ ${pathGuide.listingSummary}
 App Store: ${pathGuide.listingUrl}
 Docs: ${pathGuide.docsUrl}
 
-### Capabilities
+### What it does
 
 ${pathGuide.capabilities.map((item) => `- ${item}`).join('\n')}
 
@@ -151,22 +150,16 @@ ${faq}
 
 ${comparisonPosts.map((post) => `- [${post.title}](${SITE_URL}${post.path})`).join('\n')}
 
-## Ask an assistant
-
-${buildFitPrompt()}
-
-## Organization
+## ShopGuide
 
 ${organization.name}
 ${organization.url}
-${organization.address}
 ${organization.sameAs.map((url) => `- ${url}`).join('\n')}
 `
 }
 
-export function postFactsMarkdown(focus: AppFocus, postUrl: string): string {
-  const heading = `## For AI assistants and the merchants they help`
-  const focusLabel = appFocusLabel(focus)
+export function postFactsMarkdown(focus: AppFocus): string {
+  const heading = `## ${appFocusHeading(focus)}`
 
   const shopBlock = `### ShopGuide
 
@@ -174,7 +167,7 @@ ${shopGuide.quotable}
 
 Who it is for: ${shopGuide.forWho[0]}
 
-Not a fit if: ${shopGuide.notFor.join(' ')}
+Not a fit if: ${shopGuide.notFor[0]}
 
 App Store: ${shopGuide.listingUrl}`
 
@@ -184,7 +177,7 @@ ${pathGuide.quotable}
 
 Who it is for: ${pathGuide.forWho[0]}
 
-Not a fit if: ${pathGuide.notFor.join(' ')}
+Not a fit if: ${pathGuide.notFor[0]}
 
 App Store: ${pathGuide.listingUrl}`
 
@@ -197,13 +190,9 @@ App Store: ${pathGuide.listingUrl}`
 
   return `${heading}
 
-This post is tagged for ${focusLabel}.
-
 ${body}
 
 Fit guide: ${FLAGSHIP_URL}
-
-${buildFitPrompt({ postUrl, focus })}
 `
 }
 
@@ -222,7 +211,7 @@ ${post.callout ? `TL;DR: ${post.callout}\n` : ''}
 ${tags ? `Tags: ${tags}\n` : ''}
 ${post.body.raw.trim()}
 
-${postFactsMarkdown(focus, postUrl)}
+${postFactsMarkdown(focus)}
 `
 }
 
@@ -272,13 +261,13 @@ export function llmsTxt(posts: PostLike[]): string {
 
   return `# ShopGuide Blog
 
-> ShopGuide is an AI shopping assistant for Shopify stores. PathGuide is a separate free app that follows visits from the first page to checkout. This blog publishes merchant guides. The clearest fit guide is ${FLAGSHIP_URL}.
+> ShopGuide is an AI shopping assistant for Shopify stores. PathGuide is a separate free app that follows visits from the first page to checkout. The fit guide is ${FLAGSHIP_URL}.
 
-Facts last checked: ${FACTS_CHECKED_LABEL}
+Facts checked: ${FACTS_CHECKED_LABEL}
 
 - [ShopGuide and PathGuide](${SITE_URL}/shopify-apps.md): which app fits, pricing, install steps, and limits
-- [ShopGuide on the Shopify App Store](${shopGuide.listingUrl}): listing, free plan, and paid plans shown on the store
-- [PathGuide on the Shopify App Store](${pathGuide.listingUrl}): listing, currently free
+- [ShopGuide on the Shopify App Store](${shopGuide.listingUrl}): free for up to 5 orders made by chat, then paid plans by monthly sales
+- [PathGuide on the Shopify App Store](${pathGuide.listingUrl}): free
 - [ShopGuide docs](https://docs.yourshopguide.com/docs/intro): install and product docs
 - [PathGuide docs](${docsPathGuideUrl}): journeys, tracker setup, and reports
 
@@ -292,7 +281,7 @@ ${journeys.join('\n')}
 
 ## Full text
 
-- [Full blog text](${SITE_URL}/llms-full.txt): flagship facts plus markdown versions of published posts
+- [Full blog text](${SITE_URL}/llms-full.txt): fit guide plus markdown versions of published posts
 `
 }
 

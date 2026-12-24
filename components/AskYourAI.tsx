@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { buildFitPrompt, unverifiedAssistantsNote, verifiedAssistants } from '@/lib/ai-prompt'
+import { buildFitPrompt, verifiedAssistants } from '@/lib/ai-prompt'
 import type { AppFocus } from '@/lib/post-app-focus'
 import { trackEvent } from '@/lib/track-event'
 
@@ -38,12 +38,11 @@ export default function AskYourAI({ variant = 'full', postUrl, focus, surface }:
         id={`ask-ai-heading-${surface}`}
         className={`font-heading font-extrabold tracking-tight text-[var(--sg-fg)] ${compact ? 'text-xl' : 'text-2xl md:text-3xl'}`}
       >
-        Get an honest fit check for your store
+        Ask ChatGPT or Grok if this fits your store
       </h2>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--sg-muted)] md:text-base">
-        Read the prompt first. Then copy it, or open ChatGPT or Grok with the same text. Those two
-        accepted a prompt in the URL when this page was checked. Other assistants can still use the
-        copied prompt.
+        The prompt is below. Open ChatGPT or Grok, or copy it for Claude, Gemini, Perplexity or
+        Copilot.
       </p>
       <label
         className="mt-4 block text-sm font-semibold text-[var(--sg-fg)]"
@@ -55,20 +54,17 @@ export default function AskYourAI({ variant = 'full', postUrl, focus, surface }:
         id={`ask-ai-prompt-${surface}`}
         readOnly
         value={prompt}
-        rows={compact ? 6 : 8}
+        rows={compact ? 5 : 7}
         className="mt-2 w-full border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] p-3 text-sm leading-relaxed text-[var(--sg-fg)]"
       />
       <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" onClick={copyPrompt} className="sg-btn px-4 py-2 text-xs">
-          {copied ? 'Copied' : 'Copy prompt'}
-        </button>
         {verifiedAssistants.map((assistant) => (
           <a
             key={assistant.id}
             href={assistant.buildUrl(prompt)}
             target="_blank"
             rel="noopener noreferrer"
-            className="sg-btn-ghost px-4 py-2 text-xs"
+            className="sg-btn px-4 py-2 text-xs"
             onClick={() =>
               trackEvent('ask_ai_open_assistant', { surface, assistant: assistant.id })
             }
@@ -76,10 +72,10 @@ export default function AskYourAI({ variant = 'full', postUrl, focus, surface }:
             Open {assistant.name}
           </a>
         ))}
+        <button type="button" onClick={copyPrompt} className="sg-btn-ghost px-4 py-2 text-xs">
+          {copied ? 'Copied' : 'Copy prompt'}
+        </button>
       </div>
-      <p className="mt-3 text-sm leading-relaxed text-[var(--sg-muted)]">
-        {unverifiedAssistantsNote}
-      </p>
     </section>
   )
 }
