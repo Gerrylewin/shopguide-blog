@@ -173,7 +173,7 @@ export const pathGuide: ShopifyAppFacts = {
     {
       name: 'Free',
       monthlyUsd: 0,
-      summary: 'Free.',
+      summary: 'Journeys from first page to checkout, drop-off and skipped products.',
       features: [
         'Journeys from first page to checkout',
         'Drop-off and skipped products',

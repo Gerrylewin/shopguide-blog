@@ -32,14 +32,19 @@ type PostLike = {
   draft?: boolean
 }
 
+function formatYearlyUsd(amount: number): string {
+  return `$${amount.toLocaleString('en-US')}`
+}
+
 function planLines(appId: 'shopguide' | 'pathguide'): string {
   return apps[appId].plans
     .map((plan) => {
-      const price =
-        plan.monthlyUsd === 0
-          ? 'Free'
-          : `$${plan.monthlyUsd}/month${plan.yearlyUsd ? ` or $${plan.yearlyUsd}/year` : ''}`
-      return `- ${plan.name}: ${price}. ${plan.summary}`
+      if (plan.monthlyUsd === 0) {
+        return plan.name === 'Free' ? `- Free. ${plan.summary}` : `- ${plan.name}: ${plan.summary}`
+      }
+      const yearly = plan.yearlyUsd ? ` or ${formatYearlyUsd(plan.yearlyUsd)}/year` : ''
+      const summary = plan.summary.replace(/\s*Yearly billing is \$[\d,]+\.?$/, '')
+      return `- ${plan.name}: $${plan.monthlyUsd}/month${yearly}. ${summary}`
     })
     .join('\n')
 }
@@ -150,10 +155,8 @@ ${faq}
 
 ${comparisonPosts.map((post) => `- [${post.title}](${SITE_URL}${post.path})`).join('\n')}
 
-## ShopGuide
+## Official links
 
-${organization.name}
-${organization.url}
 ${organization.sameAs.map((url) => `- ${url}`).join('\n')}
 `
 }

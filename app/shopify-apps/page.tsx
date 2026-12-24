@@ -318,7 +318,7 @@ export default function ShopifyAppsPage() {
             <ul className="mt-3 space-y-3">
               {pathGuide.plans.map((plan) => (
                 <li key={plan.name} className="border border-[var(--sg-line)] p-4">
-                  <p className="font-semibold text-[var(--sg-fg)]">{plan.name}: Free</p>
+                  <p className="font-semibold text-[var(--sg-fg)]">Free</p>
                   <p className="mt-1 text-sm text-[var(--sg-muted)]">{plan.summary}</p>
                 </li>
               ))}
