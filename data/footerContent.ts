@@ -52,6 +52,7 @@ export const footerColumns: FooterColumn[] = [
         href: 'https://blog.yourshopguide.com/blog/from-chatbots-to-digital-employees-how-noah-muller-is-building-the-future-of-agentic-commerce',
       },
       { label: 'About the team', href: 'https://blog.yourshopguide.com/about' },
+      { label: 'ShopGuide and PathGuide', href: 'https://blog.yourshopguide.com/shopify-apps' },
       {
         label: 'Free ShopGuide Demo',
         href: 'https://cal.com/noah-mueller/book-a-call',
