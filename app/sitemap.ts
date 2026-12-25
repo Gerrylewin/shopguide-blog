@@ -21,10 +21,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: today,
   }))
 
-  const routes = ['', 'blog', 'tags', 'about', 'newsletter', 'integrations'].map((route) => ({
-    url: `${siteUrl}/${route}`,
-    lastModified: today,
-  }))
+  const routes = ['', 'blog', 'tags', 'about', 'newsletter', 'integrations', 'shopify-apps'].map(
+    (route) => ({
+      url: `${siteUrl}/${route}`,
+      lastModified: today,
+    })
+  )
 
   return [...routes, ...blogRoutes, ...tagRoutes]
 }

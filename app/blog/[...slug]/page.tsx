@@ -13,6 +13,8 @@ import PostBanner from '@/layouts/PostBanner'
 import { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 import { notFound } from 'next/navigation'
+import { pathGuide, shopGuide } from '@/data/apps'
+import { appFocusForTags } from '@/lib/post-app-focus'
 
 const defaultLayout = 'PostLayout'
 const layouts = {
@@ -84,6 +86,9 @@ export async function generateMetadata(props: {
     description: post.summary,
     alternates: {
       canonical: canonicalPath,
+      types: {
+        'text/markdown': `${siteMetadata.siteUrl}/blog/${post.slug}.md`,
+      },
     },
     robots: {
       index: true,
@@ -150,6 +155,26 @@ export default async function Page(props: { params: Promise<{ slug: string[] }> 
       url: `${siteMetadata.siteUrl}${siteMetadata.siteLogo}`,
     },
   }
+  const focus = appFocusForTags(post.tags)
+  const shopAbout = {
+    '@type': 'SoftwareApplication',
+    name: shopGuide.listingName,
+    url: shopGuide.listingUrl,
+  }
+  const pathAbout = {
+    '@type': 'SoftwareApplication',
+    name: pathGuide.listingName,
+    url: pathGuide.listingUrl,
+  }
+  jsonLd['about'] =
+    focus === 'both' ? [shopAbout, pathAbout] : focus === 'pathguide' ? pathAbout : shopAbout
+  jsonLd['mentions'] = [
+    {
+      '@type': 'WebPage',
+      name: 'ShopGuide and PathGuide',
+      url: `${siteMetadata.siteUrl}/shopify-apps`,
+    },
+  ]
   jsonLd['mainEntityOfPage'] = {
     '@type': 'WebPage',
     '@id': canonicalUrl,

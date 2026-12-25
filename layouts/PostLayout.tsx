@@ -14,6 +14,7 @@ import BlogAd, { BlogAdInlineWithInsertion } from '@/components/BlogAd'
 import BlogPostVote from '@/components/BlogPostVote'
 import { isBlogVoteStorageAvailable } from '@/lib/cloudflare-d1'
 import NewsletterFormWithLogging from '@/components/NewsletterFormWithLogging'
+import AppFactsBlock from '@/components/AppFactsBlock'
 
 const editUrl = (path) => `${siteMetadata.siteRepo}/blob/main/data/${path}`
 const discussUrl = (path) =>
@@ -141,6 +142,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
             )}
             <div className="prose dark:prose-invert max-w-none">{children}</div>
             {votesEnabled ? <BlogPostVote slug={slug} variant="inline" /> : null}
+            <AppFactsBlock tags={tags} slug={slug} path={path} />
             {!hideInlineAd && <BlogAdInlineWithInsertion />}
             <div className="mt-8 border-t border-[var(--sg-line)] pt-6 text-sm text-[var(--sg-muted)]">
               <Link href={discussUrl(path)} rel="nofollow">

@@ -142,13 +142,11 @@ export default function BlogAd() {
   // Sits outside the 1280px page frame (.sg-frame), never over the article. Its width shrinks to the
   // space right of the frame (max 15.5rem). From 1776px that space holds a 13.5rem card without the
   // header badge colliding; narrower screens get the in-article ad.
+  if (!showAd) return null
+
   return (
     <div className="hidden min-[1776px]:block">
-      <div
-        className={`blog-ad-floating fixed top-24 left-[calc(50%+640px+1rem)] z-40 w-[min(15.5rem,calc(50%-640px-2rem))] transition-all duration-500 ease-out ${
-          showAd ? 'translate-x-0 opacity-100' : 'pointer-events-none translate-x-12 opacity-0'
-        }`}
-      >
+      <div className="blog-ad-floating fixed top-24 left-[calc(50%+640px+1rem)] z-40 w-[min(15.5rem,calc(50%-640px-2rem))]">
         <BlogAdCard compact />
       </div>
     </div>
