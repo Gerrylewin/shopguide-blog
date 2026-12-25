@@ -162,94 +162,33 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <Script id="branded-console" strategy="afterInteractive">
         {`
           (function() {
-            // Clear console and show branded message after page loads
-            function showBrandedMessage() {
-              if (typeof console.clear === 'function') {
-                console.clear();
-              }
-              
-              // Brand colors - ShopGuide blue: #2E9AB3 (RGB: 46, 154, 179)
-              const brandBlue = '#2E9AB3';
-              const brandBlueRGB = '46, 154, 179';
-              const lightBlue = '#4db8d1';
-              
-              // Styled console message
-              const styles = {
-                header: \`font-size: 20px; font-weight: 700; color: \${brandBlue}; padding: 8px 0; letter-spacing: 2px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;\`,
-                subtitle: \`font-size: 11px; color: \${lightBlue}; font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px;\`,
-                accent: \`font-size: 14px; color: \${brandBlue}; font-weight: 600; margin-top: 12px;\`,
-                text: \`font-size: 13px; color: #555; line-height: 1.8; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;\`,
-                link: \`font-size: 13px; color: \${brandBlue}; text-decoration: underline; font-weight: 600;\`,
-                stat: \`font-size: 13px; color: #fff; font-weight: 700; background: \${brandBlue}; padding: 3px 8px; border-radius: 3px;\`,
-                divider: \`color: rgba(\${brandBlueRGB}, 0.15); font-size: 10px;\`
-              };
-              
-              // Minimalistic AI-themed header
-              console.log(
-                \`%c
-╔═══════════════════════════════════════════════╗
-║                                               ║
-║              SHOPGUIDE                        ║
-║                                               ║
-║        Agentic Commerce for Shopify          ║
-║                                               ║
-╚═══════════════════════════════════════════════╝\`,
-                styles.header
-              );
-              
-              console.log('%cAGENTIC COMMERCE FOR SHOPIFY', styles.subtitle);
-              console.log('');
-              console.log('%c🤖 AI-Powered Shopping Agents', styles.accent);
-              console.log('');
-              console.log('%cTransform your Shopify store with autonomous AI agents that drive real conversions.', styles.text);
-              console.log('');
-              console.log(
-                \`%c💰 Revenue Generated: %c$250,000+%c across our merchant network\`,
-                styles.text,
-                styles.stat,
-                styles.text
-              );
-              console.log('');
-              console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', styles.divider);
-              console.log('');
-              console.log('%c🚀 Ready to transform your store?', styles.accent);
-              console.log('');
-              console.log(
-                \`%c👉 Shopify App: %chttps://apps.shopify.com/shopguide\`,
-                styles.text,
-                styles.link
-              );
-              console.log(
-                \`%c🌐 Learn More: %chttps://yourshopguide.com\`,
-                styles.text,
-                styles.link
-              );
-              console.log('');
-              console.log('%c━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━', styles.divider);
-              console.log('');
-              console.log('%cBuilt with ❤️ by the ShopGuide team', styles.text);
-            }
-            
-            // Show message after DOM is ready and after a delay to ensure all scripts have run
-            if (typeof document !== 'undefined') {
-              if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', function() {
-                  setTimeout(showBrandedMessage, 300);
-                });
-              } else {
-                setTimeout(showBrandedMessage, 300);
-              }
-              
-              // Also show on window load as a fallback
-              if (typeof window !== 'undefined') {
-                window.addEventListener('load', function() {
-                  setTimeout(showBrandedMessage, 500);
-                });
-              }
-            } else {
-              // Fallback if document is not available
-              setTimeout(showBrandedMessage, 500);
-            }
+            // Source: homepage counter on yourshopguide.com, 25 December 2026 (about $1.55M and 6,259 orders). Fixed value; not fetched live.
+            const CHAT_ASSISTED_SALES = '$1.5M+ in chat-assisted sales across 6,200+ orders';
+
+            if (typeof window === 'undefined') return;
+            if (window.__shopGuideConsoleShown) return;
+            window.__shopGuideConsoleShown = true;
+
+            // Brand teal. Body copy uses no color so it follows the console theme.
+            const brandTeal = '#2E9AB3';
+            const styles = {
+              header: 'font-size: 20px; font-weight: 700; color: ' + brandTeal + '; padding: 4px 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;',
+              text: 'font-size: 13px; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;',
+              figure: 'font-size: 13px; font-weight: 600; line-height: 1.6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;'
+            };
+
+            console.log('%cShopGuide', styles.header);
+            console.log('%cIf you opened the console out of curiosity, here is the short version.', styles.text);
+            console.log('');
+            console.log("%cShopGuide is a chat guide embedded in a Shopify storefront as a theme app extension. It answers shopper questions from the store's live catalog, in the shopper's language, and helps them find the product that fits.", styles.text);
+            console.log('');
+            console.log("%cAbout 1 in 4 conversations surfaces a question the store's own content couldn't answer. ShopGuide ranks those questions for the merchant.", styles.text);
+            console.log('');
+            console.log('%c' + CHAT_ASSISTED_SALES, styles.figure);
+            console.log('%cThat figure comes from the counter on yourshopguide.com.', styles.text);
+            console.log('');
+            console.log('%chttps://apps.shopify.com/shopguide', styles.text);
+            console.log('%chttps://yourshopguide.com', styles.text);
           })();
         `}
       </Script>
