@@ -5,7 +5,6 @@ import Link from './Link'
 import Image from './Image'
 import { SHOPIFY_GREEN_WORDMARK_URL } from '@/lib/shopify-brand'
 import { SHOPIFY_APP_STORE_URL } from '@/data/shopifyApp'
-import BinaryFlowOverlay from '@/components/BinaryFlowOverlay'
 
 /**
  * Redesigned BlogAd - More Professional, Shopify-focused.
@@ -26,39 +25,30 @@ function BlogAdCard({
     ? 'mb-1.5 text-base font-extrabold text-gray-900 dark:text-gray-100'
     : 'mb-2 text-xl font-extrabold text-gray-900 dark:text-gray-100'
   const bodyCls = compact
-    ? 'mb-4 text-xs leading-relaxed text-gray-600 dark:text-gray-400'
-    : 'mb-6 text-sm leading-relaxed text-gray-600 dark:text-gray-400'
-  const logoWrap = compact
-    ? 'mb-4 border border-[var(--sg-line-strong)] bg-black p-3'
-    : 'mb-6 border border-[var(--sg-line-strong)] bg-black p-4'
+    ? 'mb-4 text-xs leading-relaxed text-[var(--sg-muted)]'
+    : 'mb-6 text-sm leading-relaxed text-[var(--sg-muted)]'
+  const logoWrap = compact ? 'mb-4 rounded-xl bg-[#0d0324] p-3' : 'mb-6 rounded-xl bg-[#0d0324] p-4'
   const logoH = compact ? 'h-9' : 'h-12'
   const btnCls = compact
     ? 'sg-btn flex w-full items-center justify-center py-2 text-xs'
     : 'sg-btn flex w-full items-center justify-center py-3 text-sm'
 
   return (
-    <div
-      className={`group relative overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] ${pad}`}
-    >
-      <BinaryFlowOverlay accentColor="#2e9ab3" canvasClassName="opacity-60 dark:opacity-70" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--sg-bg)_58%,transparent)_0%,color-mix(in_oklab,var(--sg-bg)_22%,transparent)_72%,transparent_100%)]"
-      />
+    <div className={`group sg-card relative overflow-hidden ${pad}`}>
       <div className="relative z-10">
         <div
           className={`${headMb} flex items-center justify-between ${compact ? 'gap-1' : 'gap-2'}`}
         >
           <div className="flex flex-shrink-0 items-center space-x-2">
             <div
-              className={`flex ${iconBox} flex-shrink-0 items-center justify-center bg-[#2e9ab3] text-white`}
+              className={`flex ${iconBox} flex-shrink-0 items-center justify-center rounded-lg bg-[#2e9ab3] text-white`}
             >
               <svg className={iconSvg} fill="currentColor" viewBox="0 0 20 20">
                 <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z" />
               </svg>
             </div>
             <span
-              className={`font-bold tracking-widest whitespace-nowrap text-gray-500 uppercase ${compact ? 'text-[10px]' : 'text-xs'}`}
+              className={`font-bold whitespace-nowrap text-[var(--sg-muted)] ${compact ? 'text-[10px]' : 'text-xs'}`}
             >
               Agentic Tool
             </span>
@@ -105,7 +95,7 @@ function BlogAdCard({
         </Link>
 
         <p
-          className={`text-center font-medium tracking-tighter text-gray-400 uppercase ${compact ? 'mt-3 text-[9px]' : 'mt-4 text-[10px]'}`}
+          className={`text-center text-[var(--sg-muted)] ${compact ? 'mt-3 text-[11px]' : 'mt-4 text-xs'}`}
         >
           Free Trial Available • No Coding Required
         </p>

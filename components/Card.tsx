@@ -10,15 +10,15 @@ interface CardProps {
 }
 
 const Card = ({ title, description, imgSrc, href, target }: CardProps) => (
-  <div className="md max-w-[544px] p-4 md:w-1/2">
-    <div className={`${imgSrc && 'h-full'} overflow-hidden border border-[var(--sg-line-strong)]`}>
+  <div className="p-3 md:w-1/2 lg:w-1/3">
+    <div className="sg-card h-full overflow-hidden">
       {imgSrc &&
         (href ? (
           <Link href={href} target={target} aria-label={`Link to ${title}`}>
             <Image
               alt={title}
               src={imgSrc}
-              className="object-cover object-center md:h-36 lg:h-48"
+              className="aspect-video w-full object-cover object-center"
               width={544}
               height={306}
             />
@@ -27,13 +27,13 @@ const Card = ({ title, description, imgSrc, href, target }: CardProps) => (
           <Image
             alt={title}
             src={imgSrc}
-            className="object-cover object-center md:h-36 lg:h-48"
+            className="aspect-video w-full object-cover object-center"
             width={544}
             height={306}
           />
         ))}
-      <div className="border-t border-[var(--sg-line)] p-6">
-        <h2 className="font-heading mb-3 text-2xl leading-8 font-bold tracking-tight">
+      <div className="p-6">
+        <h2 className="font-heading mb-3 text-2xl leading-7 font-bold tracking-tight">
           {href ? (
             <Link href={href} target={target} aria-label={`Link to ${title}`}>
               {title}
@@ -47,7 +47,7 @@ const Card = ({ title, description, imgSrc, href, target }: CardProps) => (
           <Link
             href={href}
             target={target}
-            className="text-base leading-6 font-medium text-[#2e9ab3] hover:underline"
+            className="text-base leading-6 font-medium text-[var(--sg-link)] hover:underline"
             aria-label={`Link to ${title}`}
           >
             Learn more &rarr;

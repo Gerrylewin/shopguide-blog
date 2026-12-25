@@ -45,13 +45,19 @@ function PostFooterNavLink({ post }: { post: CoreContent<Blog> }) {
   const thumb = heroThumbnailSrc(post)
   if (!post.path) return null
   return (
-    <Link href={`/${post.path}`} className="group mt-2 block max-w-[220px]" aria-label={post.title}>
+    <Link href={`/${post.path}`} className="group mt-3 block" aria-label={post.title}>
       {thumb && (
-        <div className="relative mb-2 aspect-[16/9] w-full overflow-hidden border border-[var(--sg-line-strong)]">
-          <Image src={thumb} alt="" fill className="object-cover" sizes="220px" />
+        <div className="relative mb-3 aspect-[16/9] w-full overflow-hidden rounded-xl">
+          <Image
+            src={thumb}
+            alt=""
+            fill
+            className="object-cover"
+            sizes="(min-width: 768px) 350px, 100vw"
+          />
         </div>
       )}
-      <span className="text-primary-500 group-hover:text-primary-600 dark:group-hover:text-primary-400">
+      <span className="font-semibold text-[var(--sg-fg)] group-hover:text-[var(--sg-link)]">
         {post.title}
       </span>
     </Link>
@@ -76,71 +82,67 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
       <BlogAd />
       <ScrollTopAndComment />
       <article data-post-slug={slug}>
-        <header className="grid border-b border-[var(--sg-line-strong)] md:grid-cols-[220px_minmax(0,1fr)]">
-          <div className="border-b border-[var(--sg-line)] px-5 py-6 md:border-r md:border-b-0 md:border-[var(--sg-line-strong)]">
-            <time dateTime={date} className="block text-sm text-[var(--sg-muted)]">
-              {formatDate(date, siteMetadata.locale)}
-            </time>
-            {authorDetails.map((author) => (
-              <p key={author.name} className="mt-3 text-sm font-semibold text-[var(--sg-fg)]">
-                {author.name}
-              </p>
-            ))}
-            {readTime && <p className="mt-1 text-sm text-[var(--sg-muted)]">{readTime}</p>}
-            {tags && tags[0] && (
-              <p className="mt-3 text-sm text-[var(--sg-fg)]">{tags[0].split('-').join(' ')}</p>
-            )}
-          </div>
-          <div className="px-5 py-6 md:px-8">
-            {tags && tags[0] && (
-              <p className="mb-3 text-[0.68rem] font-semibold tracking-[0.16em] text-[#2e9ab3] uppercase">
-                {tags[0].split('-').join(' ')}
-              </p>
-            )}
+        <header className="mx-auto max-w-[1080px] px-5 pt-8 md:px-8 md:pt-14">
+          {tags && tags[0] && <Tag text={tags[0]} />}
+          <div className="mt-5">
             <PageTitle>{title}</PageTitle>
           </div>
+          <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 text-[var(--sg-muted)]">
+            {authorDetails.map((author) => (
+              <span key={author.name} className="font-semibold text-[var(--sg-fg)]">
+                {author.name}
+              </span>
+            ))}
+            <time dateTime={date}>{formatDate(date, siteMetadata.locale)}</time>
+            {readTime && <span>{readTime}</span>}
+          </p>
+          {displayImage && (
+            <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl md:mt-10 md:aspect-[2/1]">
+              <Image
+                src={displayImage}
+                alt={title}
+                fill
+                priority
+                sizes="(min-width: 1080px) 1016px, 100vw"
+                className={useObjectTop ? 'object-cover object-top' : 'object-cover'}
+              />
+            </div>
+          )}
         </header>
 
-        <div className="grid md:grid-cols-[220px_minmax(0,1fr)]">
-          <aside className="hidden border-r border-[var(--sg-line-strong)] px-5 py-6 md:block">
-            {votesEnabled ? <BlogPostVote slug={slug} variant="sidebar" /> : null}
-            {tags && (
-              <div className="mt-8">
-                <h2 className="sg-kicker mb-3">Tags</h2>
-                <div className="flex flex-wrap">
-                  {tags.map((tag) => (
-                    <Tag key={tag} text={tag} />
-                  ))}
+        <div className="mx-auto grid max-w-[1080px] gap-x-14 px-5 pt-8 md:grid-cols-[200px_minmax(0,1fr)] md:px-8 md:pt-12">
+          <aside className="hidden md:block">
+            <div className="sticky top-8">
+              {votesEnabled ? <BlogPostVote slug={slug} variant="sidebar" /> : null}
+              {tags && (
+                <div className={votesEnabled ? 'mt-8' : ''}>
+                  <h2 className="mb-3 text-base font-bold text-[var(--sg-fg)]">Tags</h2>
+                  <div className="flex flex-wrap gap-2">
+                    {tags.map((tag) => (
+                      <Tag key={tag} text={tag} />
+                    ))}
+                  </div>
                 </div>
+              )}
+              <div className="mt-8">
+                <Link
+                  href={`/${basePath}`}
+                  className="text-sm text-[var(--sg-link)] hover:underline"
+                >
+                  &larr; Back to the blog
+                </Link>
               </div>
-            )}
-            <div className="mt-8">
-              <Link href={`/${basePath}`} className="text-sm text-[#2e9ab3] hover:underline">
-                &larr; Back to the blog
-              </Link>
             </div>
           </aside>
 
-          <div className="min-w-0 px-5 py-6 md:px-8">
-            {displayImage && (
-              <div className="relative mb-6 aspect-[16/9] w-full overflow-hidden border border-[var(--sg-line-strong)]">
-                <Image
-                  src={displayImage}
-                  alt={title}
-                  fill
-                  className={useObjectTop ? 'object-cover object-top' : 'object-cover'}
-                />
-              </div>
-            )}
+          <div className="max-w-[45rem] min-w-0">
             {callout && (
-              <div className="mb-8 border border-l-4 border-[var(--sg-line-strong)] border-l-[#2e9ab3] px-5 py-4">
-                <p className="mb-2 font-mono text-[0.68rem] tracking-[0.16em] text-[var(--sg-muted)] uppercase">
-                  TL;DR
-                </p>
-                <p className="text-base leading-relaxed text-[var(--sg-fg)]">{callout}</p>
+              <div className="mb-10 rounded-2xl bg-[var(--sg-tint)] px-6 py-5">
+                <p className="sg-kicker mb-1.5">TL;DR</p>
+                <p className="text-lg leading-relaxed text-[var(--sg-fg)]">{callout}</p>
               </div>
             )}
-            <div className="prose dark:prose-invert max-w-none">{children}</div>
+            <div className="prose prose-lg dark:prose-invert max-w-none">{children}</div>
             {votesEnabled ? <BlogPostVote slug={slug} variant="inline" /> : null}
             <AppFactsBlock tags={tags} slug={slug} path={path} />
             {!hideInlineAd && <BlogAdInlineWithInsertion />}
@@ -156,7 +158,7 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
                 <Comments slug={slug} />
               </div>
             )}
-            <div className="mt-8 border-t border-[var(--sg-line-strong)] pt-8 pb-8">
+            <div className="mt-10 pb-4">
               <NewsletterFormWithLogging />
             </div>
             {(next || prev) && (
@@ -177,13 +179,13 @@ export default function PostLayout({ content, authorDetails, next, prev, childre
             )}
             <div className="border-t border-[var(--sg-line)] py-6 md:hidden">
               {tags && (
-                <div className="mb-6 flex flex-wrap">
+                <div className="mb-6 flex flex-wrap gap-2">
                   {tags.map((tag) => (
                     <Tag key={tag} text={tag} />
                   ))}
                 </div>
               )}
-              <Link href={`/${basePath}`} className="text-sm text-[#2e9ab3]">
+              <Link href={`/${basePath}`} className="text-sm text-[var(--sg-link)]">
                 &larr; Back to the blog
               </Link>
             </div>

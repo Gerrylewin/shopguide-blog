@@ -30,7 +30,7 @@ export default function AskYourAI({ variant = 'full', postUrl, focus, surface }:
 
   return (
     <section
-      className={`border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] ${compact ? 'p-4' : 'p-5 md:p-6'}`}
+      className={`sg-card ${compact ? 'p-4' : 'p-5 md:p-6'}`}
       aria-labelledby={`ask-ai-heading-${surface}`}
     >
       <p className="sg-kicker mb-2">Ask your AI</p>
@@ -55,7 +55,7 @@ export default function AskYourAI({ variant = 'full', postUrl, focus, surface }:
         readOnly
         value={prompt}
         rows={compact ? 5 : 7}
-        className="mt-2 w-full border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] p-3 text-sm leading-relaxed text-[var(--sg-fg)]"
+        className="mt-2 w-full rounded-xl border border-[var(--sg-line)] bg-[var(--sg-bg)] p-3 text-sm leading-relaxed text-[var(--sg-fg)]"
       />
       <div className="mt-4 flex flex-wrap gap-2">
         {verifiedAssistants.map((assistant) => (

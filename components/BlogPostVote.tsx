@@ -6,11 +6,11 @@ const VOTER_STORAGE_KEY = 'shopguide-blog-voter-id'
 const voteStorageKey = (slug: string) => `shopguide-blog-vote:${slug}`
 
 const SIDEBAR_SHELL =
-  'blog-post-vote-sidebar not-prose w-full border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-3 py-3 transition-opacity duration-300 ease-out'
+  'blog-post-vote-sidebar not-prose w-full sg-card px-3 py-3 transition-opacity duration-300 ease-out'
 
 /** Mobile/tablet: base slot is after `.prose` in layout; if the post has an FAQ `h2`, we move this node before that heading (matches `BlogAdInlineWithInsertion`). */
 const INLINE_SHELL =
-  'blog-post-vote-inline not-prose relative mt-0 mb-8 w-full max-w-none border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-3 py-3 transition-opacity duration-300 ease-out md:hidden'
+  'blog-post-vote-inline not-prose relative mt-0 mb-8 w-full max-w-none sg-card px-3 py-3 transition-opacity duration-300 ease-out md:hidden'
 
 function getOrCreateVoterId(): string {
   if (typeof window === 'undefined') return ''
@@ -186,16 +186,16 @@ export default function BlogPostVote({ slug, variant = 'floating' }: Props) {
       ) : (
         <>
           <p className="sg-kicker">Was this helpful?</p>
-          <div className="mt-3 grid grid-cols-2 border border-[var(--sg-line-strong)]">
+          <div className="mt-3 grid grid-cols-2 gap-2">
             <button
               type="button"
               onClick={() => submit('up')}
               disabled={submitting}
               aria-label="Thumbs up"
-              className={`border-r border-[var(--sg-line-strong)] px-2.5 py-2 text-xs font-semibold tracking-[0.12em] uppercase ${
+              className={`rounded-full border border-[var(--sg-line)] px-2.5 py-2 text-sm font-semibold ${
                 submitting
                   ? 'cursor-wait text-[var(--sg-muted)]'
-                  : 'text-[var(--sg-fg)] hover:bg-[color-mix(in_oklab,#2e9ab3_12%,transparent)]'
+                  : 'text-[var(--sg-fg)] hover:bg-[var(--sg-tint)]'
               }`}
             >
               Yes
@@ -205,10 +205,10 @@ export default function BlogPostVote({ slug, variant = 'floating' }: Props) {
               onClick={() => submit('down')}
               disabled={submitting}
               aria-label="Thumbs down"
-              className={`px-2.5 py-2 text-xs font-semibold tracking-[0.12em] uppercase ${
+              className={`rounded-full border border-[var(--sg-line)] px-2.5 py-2 text-sm font-semibold ${
                 submitting
                   ? 'cursor-wait text-[var(--sg-muted)]'
-                  : 'text-[var(--sg-fg)] hover:bg-[color-mix(in_oklab,#2e9ab3_12%,transparent)]'
+                  : 'text-[var(--sg-fg)] hover:bg-[var(--sg-tint)]'
               }`}
             >
               No

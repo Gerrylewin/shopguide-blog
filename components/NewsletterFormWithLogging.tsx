@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
-import BinaryFlowOverlay from '@/components/BinaryFlowOverlay'
 
 export type NewsletterFormVariant = 'default' | 'narrow'
 
@@ -78,23 +77,16 @@ export default function NewsletterFormWithLogging({
 
   return (
     <div
-      className={`relative w-full overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] ${narrow ? 'max-w-xl' : 'max-w-lg'}`}
+      className={`w-full rounded-2xl bg-[#0d0324] text-white dark:border dark:border-[var(--sg-line)] dark:bg-[var(--sg-surface)] ${narrow ? 'max-w-xl' : 'max-w-3xl'}`}
     >
-      <BinaryFlowOverlay accentColor="#2e9ab3" canvasClassName="opacity-55 dark:opacity-68" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_oklab,var(--sg-bg)_62%,transparent)_0%,color-mix(in_oklab,var(--sg-bg)_28%,transparent)_74%,transparent_100%)]"
-      />
-      <div className={`relative z-10 ${narrow ? 'px-5 py-4' : 'p-6'}`}>
-        <p className="sg-kicker mb-3">Official ShopGuide Updates</p>
+      <div className={`${narrow ? 'p-6' : 'p-6 md:p-10'}`}>
+        <p className="mb-3 text-sm font-semibold text-[#45c3de]">Official ShopGuide Updates</p>
         <h2
-          className={`font-heading font-extrabold text-[var(--sg-fg)] ${narrow ? 'mb-1 text-left text-lg leading-tight' : 'mb-2 text-2xl'}`}
+          className={`font-extrabold ${narrow ? 'mb-1 text-left text-xl leading-tight' : 'mb-2 text-3xl md:text-4xl'}`}
         >
           Master Agentic Commerce
         </h2>
-        <p
-          className={`text-[var(--sg-muted)] ${narrow ? 'mb-3 text-left text-xs leading-snug sm:text-sm' : 'mb-6 text-sm'}`}
-        >
+        <p className={`text-white/75 ${narrow ? 'mb-4 text-left text-sm leading-snug' : 'mb-6'}`}>
           Join Shopify founders receiving weekly insights on AI agents and autonomous growth.
         </p>
 
@@ -105,8 +97,8 @@ export default function NewsletterFormWithLogging({
           <div
             className={
               narrow
-                ? 'flex flex-col gap-2 sm:flex-row sm:items-stretch sm:gap-0'
-                : 'flex flex-col sm:flex-row'
+                ? 'flex flex-col gap-2 sm:flex-row sm:items-stretch'
+                : 'flex flex-col gap-3 sm:flex-row'
             }
           >
             <input
@@ -117,12 +109,12 @@ export default function NewsletterFormWithLogging({
               placeholder="Enter your work email"
               aria-label="Email address"
               required
-              className={`min-w-0 flex-1 border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] text-[var(--sg-fg)] placeholder-[var(--sg-muted)] focus:border-[#2e9ab3] focus:ring-0 focus:outline-none ${narrow ? 'px-3 py-2 text-sm' : 'px-4 py-3'}`}
+              className={`min-w-0 flex-1 rounded-full border border-transparent bg-white text-[#0d0324] placeholder-[#5c5966] focus:border-[#45c3de] focus:ring-2 focus:ring-[#45c3de] focus:outline-none ${narrow ? 'px-4 py-2 text-sm' : 'px-5 py-3'}`}
             />
             <button
               type="submit"
               disabled={status === 'loading'}
-              className={`sg-btn shrink-0 ${narrow ? 'px-4 py-2 text-sm sm:min-w-[7.5rem]' : 'w-full px-6 py-3 sm:w-auto'}`}
+              className={`inline-flex shrink-0 items-center justify-center rounded-full bg-[#45c3de] font-semibold text-[#0d0324] transition-colors hover:bg-[#78d6ea] disabled:cursor-wait disabled:opacity-70 ${narrow ? 'px-4 py-2 text-sm sm:min-w-[7.5rem]' : 'w-full px-6 py-3 sm:w-auto'}`}
             >
               {status === 'loading' ? 'Joining...' : 'Subscribe'}
             </button>
@@ -131,7 +123,7 @@ export default function NewsletterFormWithLogging({
             <div
               role={status === 'error' ? 'alert' : 'status'}
               aria-live={status === 'error' ? 'assertive' : 'polite'}
-              className={`mt-3 border px-3 py-2 ${status === 'success' ? 'border-[#2e9ab3] text-[var(--sg-fg)]' : 'border-red-500 text-red-600 dark:text-red-400'}`}
+              className={`mt-3 rounded-xl border px-4 py-2 ${status === 'success' ? 'border-[#45c3de] text-white' : 'border-red-400 text-red-300'}`}
             >
               <p className={`font-medium ${narrow ? 'text-left text-xs' : 'text-sm'}`}>{message}</p>
             </div>
