@@ -6,8 +6,9 @@ import Link from './Link'
 import MobileNav from './MobileNav'
 import ThemeSwitch from './ThemeSwitch'
 import SearchButton from './SearchButton'
-import NextImage from 'next/image'
+import Logo from './Logo'
 import siteMetadata from '@/data/siteMetadata'
+import { SHOPIFY_APP_STORE_URL } from '@/data/shopifyApp'
 
 function isActivePath(pathname: string, href: string) {
   if (href === '/') return pathname === '/'
@@ -17,11 +18,9 @@ function isActivePath(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`)
 }
 
-export default function HeaderBar({ postCount }: { postCount: number }) {
+export default function HeaderBar() {
   const pathname = usePathname() || '/'
   const isAdmin = pathname.startsWith('/admin')
-  const isPost = pathname.startsWith('/blog/') && !pathname.startsWith('/blog/page')
-  const metaLabel = isAdmin ? 'Signed in' : isPost ? 'Post' : `${postCount} posts`
 
   const navLinks = isAdmin
     ? [
@@ -30,29 +29,24 @@ export default function HeaderBar({ postCount }: { postCount: number }) {
       ]
     : [
         { href: '/', title: 'Home' },
-        ...headerNavLinks.filter((link) => link.href !== '/' && link.href !== '/tags'),
+        ...headerNavLinks.filter(
+          (link) =>
+            link.href !== '/' && link.href !== '/tags' && link.href !== SHOPIFY_APP_STORE_URL
+        ),
       ]
 
   return (
-    <header className="border-b border-[var(--sg-line-strong)]">
-      <div className="flex min-h-14 items-stretch">
+    <header className="px-5 md:px-8">
+      <div className="flex min-h-20 items-center gap-6">
         <Link
           href={isAdmin ? '/admin/newsletter' : 'https://yourshopguide.com'}
           aria-label={siteMetadata.headerTitle}
-          className="flex items-center gap-2 border-r border-[var(--sg-line-strong)] px-4 py-3"
+          className="shrink-0"
         >
-          <NextImage
-            src="/static/images/shopguide-logo-new.png"
-            alt="ShopGuide Logo"
-            width={28}
-            height={23}
-            className="block"
-            priority
-          />
-          <span className="font-heading text-sm font-semibold tracking-tight">ShopGuide</span>
+          <Logo />
         </Link>
 
-        <nav className="hidden min-w-0 flex-1 items-stretch sm:flex" aria-label="Primary">
+        <nav className="hidden min-w-0 flex-1 items-center gap-1 lg:flex" aria-label="Primary">
           {navLinks.map((link) => {
             const remote = /^https?:\/\//i.test(link.href)
             const active = !remote && isActivePath(pathname, link.href)
@@ -60,11 +54,12 @@ export default function HeaderBar({ postCount }: { postCount: number }) {
               <Link
                 key={link.title}
                 href={link.href}
+                aria-current={active ? 'page' : undefined}
                 {...(remote ? { target: '_blank' as const, rel: 'noopener noreferrer' } : {})}
-                className={`font-heading flex items-center border-r border-[var(--sg-line-strong)] px-3 text-[0.68rem] font-semibold tracking-[0.14em] uppercase ${
+                className={`rounded-full px-3.5 py-2 text-[0.9375rem] font-medium transition-colors ${
                   active
-                    ? 'bg-[var(--sg-fg)] text-[var(--sg-bg)]'
-                    : 'text-[var(--sg-fg)] hover:bg-[color-mix(in_oklab,var(--sg-fg)_6%,transparent)]'
+                    ? 'bg-[var(--sg-tint)] text-[var(--sg-link)]'
+                    : 'text-[var(--sg-fg)] hover:text-[var(--sg-link)]'
                 }`}
               >
                 {link.title}
@@ -73,15 +68,22 @@ export default function HeaderBar({ postCount }: { postCount: number }) {
           })}
         </nav>
 
-        <div className="ml-auto flex items-stretch">
-          <div className="flex items-center gap-3 border-l border-[var(--sg-line-strong)] px-3">
-            <SearchButton />
-            <ThemeSwitch />
-            <MobileNav />
-          </div>
-          <div className="font-heading hidden items-center border-l border-[var(--sg-line-strong)] px-4 text-[0.68rem] font-semibold tracking-[0.14em] text-[var(--sg-muted)] uppercase sm:flex">
-            {metaLabel}
-          </div>
+        <div className="ml-auto flex items-center gap-4">
+          <SearchButton />
+          <ThemeSwitch />
+          {isAdmin ? (
+            <span className="hidden text-sm text-[var(--sg-muted)] sm:block">Signed in</span>
+          ) : (
+            <Link
+              href={SHOPIFY_APP_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="sg-btn hidden px-5 py-2.5 text-sm sm:inline-flex"
+            >
+              Install
+            </Link>
+          )}
+          <MobileNav />
         </div>
       </div>
     </header>

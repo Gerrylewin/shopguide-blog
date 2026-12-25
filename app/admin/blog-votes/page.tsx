@@ -28,10 +28,13 @@ function AdminVotesHeader({ title, description }: { title: string; description: 
         </h1>
         <p className="mt-2 text-[var(--sg-muted)]">{description}</p>
         <div className="mt-3 flex gap-4 text-sm">
-          <Link href="/admin/newsletter" className="text-[var(--sg-muted)] hover:text-[#2e9ab3]">
+          <Link
+            href="/admin/newsletter"
+            className="text-[var(--sg-muted)] hover:text-[var(--sg-link)]"
+          >
             Newsletter
           </Link>
-          <Link href="/admin/blog-votes" className="text-[#2e9ab3]">
+          <Link href="/admin/blog-votes" className="text-[var(--sg-link)]">
             Reader votes
           </Link>
         </div>
@@ -96,7 +99,7 @@ export default async function BlogVotesAdminPage() {
             <code className="border border-[var(--sg-line)] px-1">CLOUDFLARE_D1_DATABASE_ID</code>{' '}
             is the database UUID. Docs:{' '}
             <a
-              className="text-[#2e9ab3] underline"
+              className="text-[var(--sg-link)] underline"
               href="https://developers.cloudflare.com/d1/tutorials/import-to-d1-with-rest-api/"
             >
               D1 REST API token setup
@@ -185,7 +188,7 @@ export default async function BlogVotesAdminPage() {
                 <td className="px-5 py-3">
                   <Link
                     href={`/${row.path}`}
-                    className="font-medium text-[var(--sg-fg)] hover:text-[#2e9ab3]"
+                    className="font-medium text-[var(--sg-fg)] hover:text-[var(--sg-link)]"
                   >
                     {row.title}
                   </Link>

@@ -43,7 +43,7 @@ export default function Page() {
 
         {/* Founder section: photo left, text right (same layout as Isaac) */}
         <div className="items-start space-y-2 pt-8 pb-8 xl:grid xl:grid-cols-3 xl:space-y-0 xl:gap-x-8">
-          <div className="relative overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-6 pt-8 pb-6">
+          <div className="sg-card relative overflow-hidden px-6 pt-8 pb-6">
             <BinaryFlowOverlay accentColor="#0891b2" />
             <div className="relative z-10 flex flex-col items-center space-x-2">
               <a
@@ -65,7 +65,7 @@ export default function Page() {
                 href={NOAH_BOOKING}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary-500 hover:text-primary-600 dark:text-primary-400 dark:hover:text-primary-300 mt-4 inline-block text-sm font-medium underline"
+                className="mt-4 inline-block text-sm font-medium text-[var(--sg-link)] underline hover:text-[var(--sg-link-hover)]"
               >
                 Book a meeting
               </a>
@@ -85,7 +85,7 @@ export default function Page() {
                 href="https://goodbean.de"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-primary-500 hover:text-primary-600 dark:text-primary-400 dark:hover:text-primary-300 underline"
+                className="text-[var(--sg-link)] underline hover:text-[var(--sg-link-hover)]"
               >
                 Goodbean.de
               </a>{' '}
@@ -110,7 +110,7 @@ export default function Page() {
         {/* Maxim Chepurin CTO section */}
         <div className="pt-8">
           <div className="items-start space-y-2 xl:grid xl:grid-cols-3 xl:space-y-0 xl:gap-x-8">
-            <div className="relative overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-6 pt-8 pb-6">
+            <div className="sg-card relative overflow-hidden px-6 pt-8 pb-6">
               <BinaryFlowOverlay accentColor="#0891b2" />
               <div className="relative z-10 flex flex-col items-center space-x-2">
                 <a

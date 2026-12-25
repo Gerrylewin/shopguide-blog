@@ -68,7 +68,7 @@ export default function PostSimple({ content, next, prev, children }: LayoutProp
                     <div className="pt-4 xl:pt-8">
                       <Link
                         href={`/${prev.path}`}
-                        className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+                        className="text-[var(--sg-link)] hover:text-[var(--sg-link-hover)]"
                         aria-label={`Previous post: ${prev.title}`}
                       >
                         &larr; {prev.title}
@@ -79,7 +79,7 @@ export default function PostSimple({ content, next, prev, children }: LayoutProp
                     <div className="pt-4 xl:pt-8">
                       <Link
                         href={`/${next.path}`}
-                        className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400"
+                        className="text-[var(--sg-link)] hover:text-[var(--sg-link-hover)]"
                         aria-label={`Next post: ${next.title}`}
                       >
                         {next.title} &rarr;

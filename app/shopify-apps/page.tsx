@@ -1,6 +1,5 @@
 import type { Metadata } from 'next'
 import Link from '@/components/Link'
-import BinaryFlowOverlay from '@/components/BinaryFlowOverlay'
 import AskYourAI from '@/components/AskYourAI'
 import FAQSection from '@/components/FAQSection'
 import TrackedAppStoreLink from '@/components/TrackedAppStoreLink'
@@ -101,8 +100,7 @@ export default function ShopifyAppsPage() {
       <link rel="alternate" type="text/markdown" href="/shopify-apps.md" />
       <link rel="describedby" href="/llms.txt" />
 
-      <header className="relative overflow-hidden border-b border-[var(--sg-line-strong)]">
-        <BinaryFlowOverlay accentColor="#2e9ab3" canvasClassName="opacity-50 dark:opacity-60" />
+      <header className="border-b border-[var(--sg-line-strong)]">
         <div className="relative z-10 px-5 py-10 md:px-8 md:py-14">
           <p className="sg-kicker mb-3">For Shopify stores</p>
           <h1 className="font-heading max-w-4xl text-4xl font-extrabold tracking-tight text-[var(--sg-fg)] md:text-6xl">
@@ -115,7 +113,7 @@ export default function ShopifyAppsPage() {
             {bothAppsQuotable}
           </p>
           <div className="mt-8 grid gap-3 sm:grid-cols-2">
-            <div className="border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] p-4">
+            <div className="sg-card p-4">
               <p className="text-sm font-semibold text-[var(--sg-fg)]">
                 ShopGuide. Free for up to 5 orders made by chat.
               </p>
@@ -128,7 +126,7 @@ export default function ShopifyAppsPage() {
                 Install ShopGuide
               </TrackedAppStoreLink>
             </div>
-            <div className="border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] p-4">
+            <div className="sg-card p-4">
               <p className="text-sm font-semibold text-[var(--sg-fg)]">PathGuide. Free.</p>
               <TrackedAppStoreLink
                 href={appStoreUrl('pathguide', 'flagship')}
@@ -142,7 +140,7 @@ export default function ShopifyAppsPage() {
           </div>
           <p className="mt-4 text-sm text-[var(--sg-muted)]">
             Facts checked {FACTS_CHECKED_LABEL}.{' '}
-            <Link href="/shopify-apps.md" className="text-[#2e9ab3] underline">
+            <Link href="/shopify-apps.md" className="text-[var(--sg-link)] underline">
               Markdown version
             </Link>
           </p>
@@ -156,16 +154,12 @@ export default function ShopifyAppsPage() {
             A shopper asks. The chat answers.
           </h2>
           <div className="mt-5 space-y-3">
-            <div className="border border-[var(--sg-line)] p-3">
-              <p className="text-xs font-semibold tracking-[0.12em] text-[var(--sg-muted)] uppercase">
-                Shopper
-              </p>
+            <div className="rounded-xl border border-[var(--sg-line)] p-3">
+              <p className="text-xs font-semibold text-[var(--sg-muted)]">Shopper</p>
               <p className="mt-1 text-sm text-[var(--sg-fg)]">Is this jacket waterproof?</p>
             </div>
-            <div className="border border-[#2e9ab3] p-3">
-              <p className="text-xs font-semibold tracking-[0.12em] text-[#2e9ab3] uppercase">
-                ShopGuide
-              </p>
+            <div className="rounded-xl border border-transparent bg-[var(--sg-tint)] p-3">
+              <p className="text-xs font-semibold text-[var(--sg-link)]">ShopGuide</p>
               <p className="mt-1 text-sm text-[var(--sg-fg)]">
                 It is rated for rain. Want me to add your size to the cart?
               </p>
@@ -184,7 +178,7 @@ export default function ShopifyAppsPage() {
             {['Home page', 'Collection', 'Product page', 'Left the store'].map((step, index) => (
               <li key={step} className="flex items-stretch gap-3">
                 <div className="flex w-6 flex-col items-center">
-                  <span className="mt-1 h-3 w-3 border border-[var(--sg-line-strong)] bg-[#2e9ab3]" />
+                  <span className="mt-1 h-3 w-3 rounded-full bg-[#2e9ab3]" />
                   {index < 3 ? <span className="w-px flex-1 bg-[var(--sg-line-strong)]" /> : null}
                 </div>
                 <p
@@ -225,7 +219,7 @@ export default function ShopifyAppsPage() {
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-2">
           {decisionGuide.map((item) => (
-            <article key={item.id} className="border border-[var(--sg-line-strong)] p-5">
+            <article key={item.id} className="rounded-xl border border-[var(--sg-line)] p-5">
               <h3 className="font-heading text-xl font-bold text-[var(--sg-fg)]">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--sg-muted)]">{item.body}</p>
             </article>
@@ -304,7 +298,7 @@ export default function ShopifyAppsPage() {
             <h3 className="font-heading text-xl font-bold">ShopGuide</h3>
             <ul className="mt-3 space-y-3">
               {shopGuide.plans.map((plan) => (
-                <li key={plan.name} className="border border-[var(--sg-line)] p-4">
+                <li key={plan.name} className="rounded-xl border border-[var(--sg-line)] p-4">
                   <p className="font-semibold text-[var(--sg-fg)]">
                     {plan.name}: {plan.monthlyUsd === 0 ? 'Free' : `$${plan.monthlyUsd} / month`}
                   </p>
@@ -317,7 +311,7 @@ export default function ShopifyAppsPage() {
             <h3 className="font-heading text-xl font-bold">PathGuide</h3>
             <ul className="mt-3 space-y-3">
               {pathGuide.plans.map((plan) => (
-                <li key={plan.name} className="border border-[var(--sg-line)] p-4">
+                <li key={plan.name} className="rounded-xl border border-[var(--sg-line)] p-4">
                   <p className="font-semibold text-[var(--sg-fg)]">Free</p>
                   <p className="mt-1 text-sm text-[var(--sg-muted)]">{plan.summary}</p>
                 </li>
@@ -327,7 +321,7 @@ export default function ShopifyAppsPage() {
         </div>
         <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[var(--sg-fg)]">
           {largerStoresPricingNote}{' '}
-          <a href={docsPricingUrl} className="text-[#2e9ab3] underline">
+          <a href={docsPricingUrl} className="text-[var(--sg-link)] underline">
             Pricing docs
           </a>
           .
@@ -343,7 +337,7 @@ export default function ShopifyAppsPage() {
             ))}
           </ol>
           <p className="mt-4 text-sm">
-            <a href={docsInstallShopGuideUrl} className="text-[#2e9ab3] underline">
+            <a href={docsInstallShopGuideUrl} className="text-[var(--sg-link)] underline">
               ShopGuide install guide
             </a>
           </p>
@@ -356,11 +350,11 @@ export default function ShopifyAppsPage() {
             ))}
           </ol>
           <p className="mt-4 text-sm">
-            <a href={docsPathGuideUrl} className="text-[#2e9ab3] underline">
+            <a href={docsPathGuideUrl} className="text-[var(--sg-link)] underline">
               PathGuide guide
             </a>
             {' · '}
-            <a href={docsBothAppsUrl} className="text-[#2e9ab3] underline">
+            <a href={docsBothAppsUrl} className="text-[var(--sg-link)] underline">
               How the two apps fit together
             </a>
           </p>
@@ -379,28 +373,28 @@ export default function ShopifyAppsPage() {
         <h2 className="font-heading text-2xl font-extrabold">Links</h2>
         <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed">
           <li>
-            <a href={shopGuide.listingUrl} className="text-[#2e9ab3] underline">
+            <a href={shopGuide.listingUrl} className="text-[var(--sg-link)] underline">
               ShopGuide on the Shopify App Store
             </a>
           </li>
           <li>
-            <a href={pathGuide.listingUrl} className="text-[#2e9ab3] underline">
+            <a href={pathGuide.listingUrl} className="text-[var(--sg-link)] underline">
               PathGuide on the Shopify App Store
             </a>
           </li>
           <li>
-            <a href={shopGuide.docsUrl} className="text-[#2e9ab3] underline">
+            <a href={shopGuide.docsUrl} className="text-[var(--sg-link)] underline">
               ShopGuide documentation
             </a>
           </li>
           <li>
-            <a href={pathGuide.docsUrl} className="text-[#2e9ab3] underline">
+            <a href={pathGuide.docsUrl} className="text-[var(--sg-link)] underline">
               PathGuide documentation
             </a>
           </li>
           {comparisonPosts.map((post) => (
             <li key={post.path}>
-              <Link href={post.path} className="text-[#2e9ab3] underline">
+              <Link href={post.path} className="text-[var(--sg-link)] underline">
                 {post.title}
               </Link>
             </li>
@@ -410,7 +404,7 @@ export default function ShopifyAppsPage() {
         <ul className="mt-2 list-disc space-y-1 pl-5 text-sm">
           {organization.sameAs.map((url) => (
             <li key={url}>
-              <a href={url} className="text-[#2e9ab3] underline">
+              <a href={url} className="text-[var(--sg-link)] underline">
                 {url}
               </a>
             </li>

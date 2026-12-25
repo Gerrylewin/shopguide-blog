@@ -2,11 +2,13 @@
 
 import { usePathname } from 'next/navigation'
 import { slug } from 'github-slugger'
-import { formatDateIso } from '@/lib/formatDate'
+import { formatDate } from '@/lib/formatDate'
 import { CoreContent } from 'pliny/utils/contentlayer'
 import type { Blog } from 'contentlayer/generated'
 import Link from '@/components/Link'
 import Tag from '@/components/Tag'
+import Image from '@/components/Image'
+import siteMetadata from '@/data/siteMetadata'
 import tagData from 'app/tag-data.json'
 
 interface PaginationProps {
@@ -30,45 +32,36 @@ function Pagination({ totalPages, currentPage }: PaginationProps) {
   const nextPage = currentPage + 1 <= totalPages
 
   return (
-    <nav
-      className="grid grid-cols-3 border-t border-[var(--sg-line-strong)] text-[0.68rem] font-semibold tracking-[0.14em] uppercase"
-      aria-label="Pagination"
-    >
-      <div className="border-r border-[var(--sg-line-strong)] px-4 py-4">
-        {!prevPage && (
-          <button className="cursor-auto text-[var(--sg-muted)]" disabled={!prevPage}>
-            Previous
-          </button>
-        )}
-        {prevPage && (
-          <Link
-            href={currentPage - 1 === 1 ? `/${basePath}/` : `/${basePath}/page/${currentPage - 1}`}
-            rel="prev"
-            className="text-[var(--sg-fg)] hover:text-[#2e9ab3]"
-          >
-            Previous
-          </Link>
-        )}
-      </div>
-      <div className="flex items-center justify-center px-4 py-4 text-[var(--sg-muted)]">
+    <nav className="mt-8 flex items-center justify-between gap-4" aria-label="Pagination">
+      {prevPage ? (
+        <Link
+          href={currentPage - 1 === 1 ? `/${basePath}/` : `/${basePath}/page/${currentPage - 1}`}
+          rel="prev"
+          className="sg-btn-ghost px-5 py-2.5 text-sm"
+        >
+          Previous
+        </Link>
+      ) : (
+        <button className="sg-btn px-5 py-2.5 text-sm" disabled>
+          Previous
+        </button>
+      )}
+      <span className="text-sm text-[var(--sg-muted)]">
         {currentPage} of {totalPages}
-      </div>
-      <div className="border-l border-[var(--sg-line-strong)] px-4 py-4 text-right">
-        {!nextPage && (
-          <button className="cursor-auto text-[var(--sg-muted)]" disabled={!nextPage}>
-            Next
-          </button>
-        )}
-        {nextPage && (
-          <Link
-            href={`/${basePath}/page/${currentPage + 1}`}
-            rel="next"
-            className="text-[var(--sg-fg)] hover:text-[#2e9ab3]"
-          >
-            Next
-          </Link>
-        )}
-      </div>
+      </span>
+      {nextPage ? (
+        <Link
+          href={`/${basePath}/page/${currentPage + 1}`}
+          rel="next"
+          className="sg-btn-ghost px-5 py-2.5 text-sm"
+        >
+          Next
+        </Link>
+      ) : (
+        <button className="sg-btn px-5 py-2.5 text-sm" disabled>
+          Next
+        </button>
+      )}
     </nav>
   )
 }
@@ -90,103 +83,113 @@ export default function ListLayoutWithTags({
     ? decodeURI(pathname.split('/tags/')[1] || '').split('/')[0]
     : ''
 
+  const topicClass = (active: boolean) =>
+    `flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-[0.9375rem] ${
+      active
+        ? 'bg-[var(--sg-tint)] font-semibold text-[var(--sg-link)]'
+        : 'text-[var(--sg-body)] hover:bg-[var(--sg-tint)] hover:text-[var(--sg-link)]'
+    }`
+
   return (
-    <div>
-      <div className="grid border-b border-[var(--sg-line-strong)] md:grid-cols-[260px_minmax(0,1fr)]">
-        <div className="hidden border-r border-[var(--sg-line-strong)] px-5 py-8 md:block">
-          <p className="sg-kicker">Index</p>
-        </div>
-        <div className="px-5 py-8 md:px-8">
-          <h1 className="font-heading text-4xl leading-none font-extrabold tracking-tight text-[var(--sg-fg)] md:text-5xl">
-            {heading}
-          </h1>
-          <p className="mt-3 max-w-2xl text-base leading-7 text-[var(--sg-muted)]">
-            {isBlogIndex
-              ? 'Guides on guided shopping, agentic commerce, and helping shoppers find the right product.'
-              : `${posts.length} post${posts.length !== 1 ? 's' : ''} in this topic.`}
-          </p>
-        </div>
+    <div className="px-5 pb-10 md:px-8">
+      <div className="pt-10 pb-10 md:pt-14">
+        <h1 className="text-4xl leading-none font-extrabold text-balance text-[var(--sg-fg)] md:text-6xl">
+          {heading}
+        </h1>
+        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[var(--sg-body)]">
+          {isBlogIndex
+            ? 'Guides on guided shopping, agentic commerce, and helping shoppers find the right product.'
+            : `${posts.length} post${posts.length !== 1 ? 's' : ''} in this topic.`}
+        </p>
       </div>
 
-      <div className="grid md:grid-cols-[260px_minmax(0,1fr)]">
-        <aside className="hidden border-r border-[var(--sg-line-strong)] md:block">
-          <div className="px-5 pt-5 pb-3">
-            <p className="sg-kicker">Topics</p>
+      <div className="grid gap-8 md:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
+        <aside className="hidden md:block">
+          <div className="sg-card sticky top-6 p-3">
+            <h2 className="px-3 pt-2 pb-2 text-base font-bold text-[var(--sg-fg)]">Topics</h2>
+            <ul className="max-h-[70vh] overflow-auto">
+              <li>
+                {pathname.startsWith('/blog') ? (
+                  <div className={topicClass(true)}>
+                    <span>All posts</span>
+                    <span>{posts.length}</span>
+                  </div>
+                ) : (
+                  <Link href="/blog" className={topicClass(false)}>
+                    All posts
+                  </Link>
+                )}
+              </li>
+              {sortedTags.map((t) => {
+                const active = selectedTag === slug(t)
+                const label = t.split('-').join(' ')
+                return (
+                  <li key={t}>
+                    {active ? (
+                      <div className={topicClass(true)}>
+                        <span>{label}</span>
+                        <span>{tagCounts[t]}</span>
+                      </div>
+                    ) : (
+                      <Link
+                        href={`/tags/${slug(t)}`}
+                        className={topicClass(false)}
+                        aria-label={`View posts tagged ${t}`}
+                      >
+                        <span>{label}</span>
+                        <span className="text-[var(--sg-muted)]">{tagCounts[t]}</span>
+                      </Link>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
           </div>
-          <ul className="max-h-[70vh] overflow-auto">
-            <li className="border-t border-[var(--sg-line)]">
-              {pathname.startsWith('/blog') ? (
-                <div className="flex items-center justify-between border-l-2 border-[#2e9ab3] bg-[color-mix(in_oklab,#2e9ab3_10%,transparent)] px-5 py-2.5 text-sm">
-                  <span>All posts</span>
-                  <span className="text-[var(--sg-muted)]">{posts.length}</span>
-                </div>
-              ) : (
-                <Link
-                  href="/blog"
-                  className="flex items-center justify-between px-5 py-2.5 text-sm text-[var(--sg-fg)] hover:bg-[color-mix(in_oklab,var(--sg-fg)_4%,transparent)]"
-                >
-                  <span>All posts</span>
-                  <span className="text-[var(--sg-muted)]">{posts.length}</span>
-                </Link>
-              )}
-            </li>
-            {sortedTags.map((t) => {
-              const active = selectedTag === slug(t)
-              return (
-                <li key={t} className="border-t border-[var(--sg-line)]">
-                  {active ? (
-                    <div className="flex items-center justify-between gap-3 border-l-2 border-[#2e9ab3] bg-[color-mix(in_oklab,#2e9ab3_10%,transparent)] px-5 py-2.5 text-sm">
-                      <span>{t}</span>
-                      <span className="text-[var(--sg-muted)]">{tagCounts[t]}</span>
-                    </div>
-                  ) : (
-                    <Link
-                      href={`/tags/${slug(t)}`}
-                      className="flex items-center justify-between gap-3 px-5 py-2.5 text-sm text-[var(--sg-fg)] hover:bg-[color-mix(in_oklab,var(--sg-fg)_4%,transparent)]"
-                      aria-label={`View posts tagged ${t}`}
-                    >
-                      <span>{t}</span>
-                      <span className="text-[var(--sg-muted)]">{tagCounts[t]}</span>
-                    </Link>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
         </aside>
 
-        <div>
-          <ul key={pathname}>
+        <div className="min-w-0">
+          <ul key={pathname} className="space-y-5">
             {displayPosts.map((post) => {
-              const { path, date, title: postTitle, summary, tags } = post
+              const { path, date, title: postTitle, summary, tags, images } = post
+              const thumb = Array.isArray(images) ? images[0] : images
               return (
-                <li key={path} className="border-b border-[var(--sg-line-strong)]">
-                  <article className="grid gap-4 px-5 py-6 md:grid-cols-[120px_minmax(0,1fr)] md:px-8">
-                    <div>
-                      <time
-                        dateTime={date}
-                        className="block font-mono text-xs text-[var(--sg-muted)]"
-                        suppressHydrationWarning
-                      >
-                        {formatDateIso(date)}
-                      </time>
-                      <p className="mt-1 text-xs text-[var(--sg-muted)]">Guide</p>
-                    </div>
-                    <div>
-                      <div className="mb-2 flex flex-wrap">
-                        {tags?.map((tag) => (
-                          <Tag key={tag} text={tag} />
-                        ))}
+                <li key={path}>
+                  <article className="sg-card sg-card-link group relative grid overflow-hidden sm:grid-cols-[220px_minmax(0,1fr)]">
+                    {thumb && (
+                      <div className="relative aspect-video sm:aspect-auto sm:h-full">
+                        <Image
+                          src={thumb}
+                          alt=""
+                          fill
+                          className="object-cover"
+                          sizes="(min-width: 640px) 220px, 100vw"
+                        />
                       </div>
-                      <h2 className="font-heading text-2xl leading-8 font-bold tracking-tight">
+                    )}
+                    <div className="p-5 sm:col-start-2 md:p-6">
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+                        {tags?.slice(0, 2).map((tag) => (
+                          <span key={tag} className="relative z-10">
+                            <Tag text={tag} />
+                          </span>
+                        ))}
+                        <time
+                          dateTime={date}
+                          className="text-sm text-[var(--sg-muted)]"
+                          suppressHydrationWarning
+                        >
+                          {formatDate(date, siteMetadata.locale)}
+                        </time>
+                      </div>
+                      <h2 className="mt-3 text-xl leading-snug font-bold text-balance md:text-2xl">
                         <Link
                           href={`/${path}`}
-                          className="text-[var(--sg-fg)] hover:text-[#2e9ab3]"
+                          className="text-[var(--sg-fg)] group-hover:text-[var(--sg-link)] after:absolute after:inset-0"
                         >
                           {postTitle}
                         </Link>
                       </h2>
-                      <p className="mt-2 max-w-3xl text-sm leading-6 text-[var(--sg-muted)]">
+                      <p className="mt-2 line-clamp-3 leading-relaxed text-[var(--sg-muted)]">
                         {summary}
                       </p>
                     </div>

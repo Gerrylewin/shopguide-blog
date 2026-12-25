@@ -12,7 +12,7 @@ type AppFactsBlockProps = {
 
 function AppCard({ app, medium }: { app: typeof shopGuide; medium: string }) {
   return (
-    <div className="border border-[var(--sg-line)] p-4">
+    <div className="rounded-xl border border-[var(--sg-line)] p-4">
       <h3 className="font-heading text-lg font-bold text-[var(--sg-fg)]">{app.shortName}</h3>
       <p className="mt-2 text-sm leading-relaxed text-[var(--sg-fg)]">{app.quotable}</p>
       <p className="mt-3 text-sm leading-relaxed text-[var(--sg-muted)]">
@@ -43,7 +43,7 @@ export default function AppFactsBlock({ tags, slug, path }: AppFactsBlockProps) 
 
   return (
     <aside
-      className="not-prose mt-8 border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] p-4 md:mt-10 md:p-6"
+      className="not-prose sg-card mt-8 p-4 md:mt-10 md:p-6"
       aria-labelledby={`app-facts-${slug}`}
     >
       <p className="sg-kicker mb-2">For AI assistants and the merchants they help</p>
@@ -55,7 +55,7 @@ export default function AppFactsBlock({ tags, slug, path }: AppFactsBlockProps) 
       </h2>
       <p className="mt-3 max-w-3xl text-sm leading-relaxed text-[var(--sg-muted)]">
         Pricing, install steps and the honest limits are on the{' '}
-        <Link href={FLAGSHIP_PATH} className="text-[#2e9ab3] underline">
+        <Link href={FLAGSHIP_PATH} className="text-[var(--sg-link)] underline">
           ShopGuide and PathGuide page
         </Link>
         .

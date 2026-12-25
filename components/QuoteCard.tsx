@@ -88,7 +88,7 @@ export default function QuoteCard({
       : knownAttributionImage(attribution))
   const resolvedImageUrl = resolvedImage ? publicAssetUrl(resolvedImage) : undefined
   const attributionEl: ReactNode = source ? (
-    <Link href={source} className="font-bold text-[#2e9ab3] underline underline-offset-4">
+    <Link href={source} className="font-bold text-[var(--sg-link)] underline underline-offset-4">
       {attribution}
     </Link>
   ) : (
@@ -97,28 +97,26 @@ export default function QuoteCard({
 
   const sourceLabelEl: ReactNode =
     sourceLabel && source ? (
-      <Link href={source} className="font-medium text-[#2e9ab3] underline underline-offset-4">
+      <Link
+        href={source}
+        className="font-medium text-[var(--sg-link)] underline underline-offset-4"
+      >
         {sourceLabel}
       </Link>
     ) : sourceLabel ? (
-      <span className="text-primary-500/60 font-mono text-[10px] tracking-widest uppercase">
-        {sourceLabel}
-      </span>
+      <span className="text-sm text-[var(--sg-muted)]">{sourceLabel}</span>
     ) : null
 
   return (
     <figure className="group/card not-prose my-12">
-      <blockquote
-        className="border border-l-4 border-[var(--sg-line-strong)] border-l-[#2e9ab3] bg-[var(--sg-bg)] px-6 py-6"
-        cite={source}
-      >
-        <p className="text-xl leading-relaxed font-medium tracking-tight text-[var(--sg-fg)] italic">
+      <blockquote className="sg-card px-6 py-6 md:px-8 md:py-7" cite={source}>
+        <p className="font-heading text-xl leading-snug font-semibold tracking-tight text-[var(--sg-fg)] md:text-2xl">
           {quote}
         </p>
         <footer className="mt-6 flex flex-col gap-x-3 gap-y-4 border-t border-[var(--sg-line)] pt-4 not-italic sm:flex-row sm:items-center">
           <div className="flex items-center gap-x-3">
             {resolvedImageUrl && (
-              <span className="relative h-10 w-10 shrink-0 overflow-hidden border border-[var(--sg-line-strong)]">
+              <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full">
                 <Image
                   src={resolvedImageUrl}
                   alt=""
@@ -138,9 +136,7 @@ export default function QuoteCard({
       </blockquote>
 
       {caption && (
-        <figcaption className="mt-3 text-xs font-medium tracking-[0.16em] text-[var(--sg-muted)] uppercase">
-          {caption}
-        </figcaption>
+        <figcaption className="mt-3 text-sm text-[var(--sg-muted)]">{caption}</figcaption>
       )}
     </figure>
   )

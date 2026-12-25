@@ -27,10 +27,13 @@ export default async function NewsletterAdminPage() {
             once.
           </p>
           <div className="mt-3 flex gap-4 text-sm">
-            <Link href="/admin/newsletter" className="text-[#2e9ab3]">
+            <Link href="/admin/newsletter" className="text-[var(--sg-link)]">
               Newsletter
             </Link>
-            <Link href="/admin/blog-votes" className="text-[var(--sg-muted)] hover:text-[#2e9ab3]">
+            <Link
+              href="/admin/blog-votes"
+              className="text-[var(--sg-muted)] hover:text-[var(--sg-link)]"
+            >
               Reader votes
             </Link>
           </div>

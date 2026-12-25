@@ -16,18 +16,19 @@
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
 
   /* ShopGuide Colors */
-  /* Primary color: #2E9AB3 (teal-blue) - RGB(46, 154, 179) */
-  --color-primary-50: oklch(0.96 0.02 200);
-  --color-primary-100: oklch(0.92 0.04 200);
-  --color-primary-200: oklch(0.86 0.07 200);
-  --color-primary-300: oklch(0.78 0.11 200);
-  --color-primary-400: oklch(0.68 0.13 200);
-  --color-primary-500: oklch(0.6 0.15 200); /* #2E9AB3 */
-  --color-primary-600: oklch(0.54 0.16 200);
-  --color-primary-700: oklch(0.48 0.15 200);
-  --color-primary-800: oklch(0.42 0.13 200);
-  --color-primary-900: oklch(0.36 0.11 200);
-  --color-primary-950: oklch(0.3 0.09 200);
+  /* Same teal family as the PathGuide app (app/styles/brand.css). 500 is the brand teal: fills and
+     accents only, 3.3 to 1 on white. For text use --sg-link, which is AA in both themes. */
+  --color-primary-50: #e8f4f7;
+  --color-primary-100: #d3eaf0;
+  --color-primary-200: #a9d6e1;
+  --color-primary-300: #78c0d1;
+  --color-primary-400: #45c3de;
+  --color-primary-500: #2e9ab3;
+  --color-primary-600: #247f94;
+  --color-primary-700: #1e6576;
+  --color-primary-800: #18505e;
+  --color-primary-900: #123d48;
+  --color-primary-950: #0b2830;
 
   /* Gray scale incorporating ShopGuide colors */
   /* #E7E7E7 (light gray), #313131 (charcoal), #0D0324 (dark navy) */
@@ -40,8 +41,8 @@
   --color-gray-600: oklch(0.45 0 0);
   --color-gray-700: oklch(0.22 0 0); /* #313131 - RGB(49, 49, 49) */
   --color-gray-800: oklch(0.16 0 0);
-  --color-gray-900: oklch(0.12 0 0);
-  --color-gray-950: oklch(0.06 0.01 280); /* #0D0324 - RGB(13, 3, 36) */
+  --color-gray-900: #0d0324; /* brand navy */
+  --color-gray-950: #0d0324;
 
   /* Line heights */
   --line-height-11: 2.75rem;
@@ -53,18 +54,6 @@
   --z-60: 60;
   --z-70: 70;
   --z-80: 80;
-
-  /* Developer-blog redesign: sharp square angles */
-  --radius-xs: 0px;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --radius-xl: 0px;
-  --radius-2xl: 0px;
-  --radius-3xl: 0px;
-  --radius-4xl: 0px;
-  --radius: 0px;
-  --radius-full: 0px;
 }
 
 /*
@@ -78,24 +67,39 @@
 @layer base {
   :root {
     --sg-bg: #ffffff;
-    --sg-fg: #111111;
-    --sg-muted: #5a5a5a;
-    --sg-line: #e4e4e4;
-    --sg-line-strong: #111111;
-    --sg-accent: #2e9ab3;
-    --sg-accent-hover: #247f94;
     --sg-surface: #ffffff;
+    --sg-fg: #0d0324;
+    --sg-body: #313131;
+    --sg-muted: #5c5966;
+    --sg-line: #e7e7e7;
+    --sg-line-strong: #e7e7e7;
+    --sg-accent: #2e9ab3;
+    --sg-link: #1e6576;
+    --sg-link-hover: #0d0324;
+    --sg-tint: #e8f4f7;
+    --sg-btn-bg: #1e6576;
+    --sg-btn-bg-hover: #18505e;
+    --sg-btn-fg: #ffffff;
+    --sg-shadow: 0 1px 2px rgba(13, 3, 36, 0.06), 0 8px 24px rgba(13, 3, 36, 0.05);
+    --sg-shadow-hover: 0 2px 4px rgba(13, 3, 36, 0.06), 0 16px 40px rgba(13, 3, 36, 0.12);
   }
 
   .dark {
-    --sg-bg: #0a0a0a;
-    --sg-fg: #f3f3f3;
-    --sg-muted: #a3a3a3;
-    --sg-line: #2c2c2c;
-    --sg-line-strong: #e8e8e8;
-    --sg-accent: #2e9ab3;
-    --sg-accent-hover: #3aadc6;
-    --sg-surface: #0a0a0a;
+    --sg-bg: #0d0324;
+    --sg-surface: #180e33;
+    --sg-fg: #f6f5f9;
+    --sg-body: #d9d6e2;
+    --sg-muted: #aca6bd;
+    --sg-line: #2d2447;
+    --sg-line-strong: #2d2447;
+    --sg-link: #45c3de;
+    --sg-link-hover: #a9e4f1;
+    --sg-tint: #15304a;
+    --sg-btn-bg: #45c3de;
+    --sg-btn-bg-hover: #78d6ea;
+    --sg-btn-fg: #0d0324;
+    --sg-shadow: none;
+    --sg-shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.4);
   }
 
   *,
@@ -104,7 +108,6 @@
   ::backdrop,
   ::file-selector-button {
     border-color: var(--sg-line, currentColor);
-    border-radius: 0;
   }
 
   html,
@@ -125,6 +128,15 @@
   h5,
   h6 {
     font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  /* Questrial has one weight. Bold text switches to Archivo instead of a browser-faked bold. */
+  strong,
+  b,
+  th {
+    font-family: var(--font-heading);
+    font-weight: 600;
   }
 
   a,
@@ -134,57 +146,55 @@
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid;
-    border-radius: 0;
-    outline-color: var(--sg-accent);
+    outline: 2px solid var(--sg-link);
+    outline-offset: 2px;
   }
 }
 
 @layer utilities {
   .prose {
+    --tw-prose-body: var(--sg-body);
+    --tw-prose-headings: var(--sg-fg);
+    --tw-prose-bold: var(--sg-fg);
+    --tw-prose-links: var(--sg-link);
+    --tw-prose-quotes: var(--sg-fg);
+    --tw-prose-quote-borders: var(--sg-accent);
+    --tw-prose-bullets: var(--sg-accent);
+    --tw-prose-counters: var(--sg-muted);
+    --tw-prose-hr: var(--sg-line);
+    --tw-prose-captions: var(--sg-muted);
+    --tw-prose-code: var(--sg-link);
+    --tw-prose-invert-body: var(--sg-body);
+    --tw-prose-invert-headings: var(--sg-fg);
+    --tw-prose-invert-bold: var(--sg-fg);
+    --tw-prose-invert-links: var(--sg-link);
+    --tw-prose-invert-quotes: var(--sg-fg);
+    --tw-prose-invert-quote-borders: var(--sg-accent);
+    --tw-prose-invert-bullets: var(--sg-accent);
+    --tw-prose-invert-counters: var(--sg-muted);
+    --tw-prose-invert-hr: var(--sg-line);
+    --tw-prose-invert-captions: var(--sg-muted);
+    --tw-prose-invert-code: var(--sg-link);
     font-family: var(--font-sans);
     & :where(a):not(:where([class])) {
-      color: var(--color-primary-500);
+      color: var(--sg-link);
+      text-underline-offset: 0.2em;
+      text-decoration-thickness: 1px;
       &:hover {
-        color: var(--color-primary-600);
-      }
-      & code {
-        color: var(--color-primary-400);
+        color: var(--sg-link-hover);
       }
     }
     & :where(h1, h2, h3, h4, h5, h6) {
       font-family: var(--font-heading);
       font-weight: 700;
-      letter-spacing: var(--tracking-tight);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
     }
     & h3 {
       font-weight: 600;
     }
-    & :where(code):not(pre code) {
-      color: var(--color-indigo-500);
-    }
     & .blog-quoted {
-      color: var(--color-primary-500);
-    }
-  }
-
-  .prose-invert {
-    font-family: var(--font-sans);
-    & :where(a):not(:where([class])) {
-      color: var(--color-primary-500);
-      &:hover {
-        color: var(--color-primary-400);
-      }
-      & code {
-        color: var(--color-primary-400);
-      }
-    }
-    & :where(h1, h2, h3, h4, h5, h6) {
-      font-family: var(--font-heading);
-      color: var(--color-gray-100);
-    }
-    & .blog-quoted {
-      color: var(--color-primary-400);
+      color: var(--sg-link);
     }
   }
 
@@ -196,13 +206,13 @@
   .prose .faq-item {
     margin: 0;
     border: 1px solid var(--sg-line);
-    border-radius: 0;
+    border-radius: 0.75rem;
     background: var(--sg-surface);
     overflow: clip;
   }
 
   .prose .faq-item + .faq-item {
-    margin-top: -1px;
+    margin-top: 0.625rem;
   }
 
   .prose .faq-question {
@@ -217,7 +227,7 @@
     font-size: 1.02rem;
     font-weight: 600;
     line-height: 1.4;
-    color: var(--color-gray-900);
+    color: var(--sg-fg);
     transition:
       background-color 150ms ease,
       color 150ms ease;
@@ -235,7 +245,7 @@
     content: '▾';
     flex-shrink: 0;
     font-size: 0.95rem;
-    color: var(--color-primary-600);
+    color: var(--sg-link);
     transform: rotate(0deg);
     transition: transform 160ms ease;
   }
@@ -245,7 +255,7 @@
   }
 
   .prose .faq-question:hover {
-    background-color: color-mix(in oklab, var(--color-primary-50) 28%, transparent);
+    background-color: var(--sg-tint);
   }
 
   .prose .faq-question:focus-visible {
@@ -254,7 +264,7 @@
   }
 
   .prose .faq-answer {
-    border-top: 1px solid var(--color-gray-200);
+    border-top: 1px solid var(--sg-line);
     padding: 0.95rem 1.1rem 1rem;
   }
 
@@ -264,23 +274,6 @@
 
   .prose .faq-answer > :last-child {
     margin-bottom: 0;
-  }
-
-  .dark .prose .faq-item {
-    border-color: var(--sg-line);
-    background: var(--sg-surface);
-  }
-
-  .dark .prose .faq-question {
-    color: var(--color-gray-100);
-  }
-
-  .dark .prose .faq-question:hover {
-    background-color: color-mix(in oklab, var(--color-primary-900) 24%, transparent);
-  }
-
-  .dark .prose .faq-answer {
-    border-top-color: var(--color-gray-700);
   }
 
   /* Fallback: when FAQ is plain markdown (## FAQ + ### Q + p), style for clarity */
@@ -293,10 +286,7 @@
     margin-bottom: 0.35rem;
     font-size: 1.05rem;
     font-weight: 600;
-    color: var(--color-gray-900);
-  }
-  .dark .prose #frequently-asked-questions ~ h3 {
-    color: var(--color-gray-100);
+    color: var(--sg-fg);
   }
   .prose #frequently-asked-questions ~ h3 + p {
     margin-top: 0;
@@ -537,130 +527,156 @@ input:-webkit-autofill:focus {
   }
 }
 
-/* Developer-blog shell, lines, tables, and primary actions */
+/* Page shell, cards, labels, buttons and tables, matched to the PathGuide app */
 @layer components {
   .sg-page {
+    position: relative;
+    isolation: isolate;
     min-height: 100vh;
     background: var(--sg-bg);
     color: var(--sg-fg);
   }
 
+  /* The official hex pattern, light and never recoloured. Fades out below the page heading. */
+  .sg-page::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 40rem;
+    background: url('./hex-pattern.webp') center top / 560px auto;
+    -webkit-mask-image: linear-gradient(#000 35%, transparent);
+    mask-image: linear-gradient(#000 35%, transparent);
+    pointer-events: none;
+  }
+
+  .dark .sg-page::before {
+    display: none;
+  }
+
+  /* 1280px wide: the floating ad (components/BlogAd.tsx) is positioned from this edge. */
   .sg-frame {
     margin: 0 auto;
     max-width: 1280px;
-    border-left: 1px solid var(--sg-line-strong);
-    border-right: 1px solid var(--sg-line-strong);
-    background: var(--sg-bg);
   }
 
-  @media (min-width: 1320px) {
-    .sg-frame {
-      margin-top: 1.25rem;
-      border-top: 1px solid var(--sg-line-strong);
-      border-bottom: 1px solid var(--sg-line-strong);
-    }
+  .sg-card {
+    border: 1px solid var(--sg-line);
+    border-radius: 1rem;
+    background: var(--sg-surface);
+    box-shadow: var(--sg-shadow);
+  }
+
+  .sg-card-link {
+    transition:
+      box-shadow 180ms ease-out,
+      transform 180ms ease-out;
+  }
+
+  .sg-card-link:hover {
+    box-shadow: var(--sg-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .sg-tag {
+    display: inline-block;
+    border-radius: 9999px;
+    background: var(--sg-tint);
+    padding: 0.2rem 0.7rem;
+    font-family: var(--font-heading);
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.125rem;
+    color: var(--sg-link);
+  }
+
+  a.sg-tag:hover {
+    background: var(--sg-btn-bg);
+    color: var(--sg-btn-fg);
   }
 
   .sg-kicker {
     font-family: var(--font-heading);
-    font-size: 0.68rem;
+    font-size: 0.8125rem;
     font-weight: 600;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--sg-muted);
+    color: var(--sg-link);
   }
 
-  .sg-btn {
+  .sg-btn,
+  .sg-btn-ghost {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid #2e9ab3;
-    background: #2e9ab3;
-    color: #ffffff;
-    font-weight: 700;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    border: 1px solid var(--sg-btn-bg);
+    border-radius: 9999px;
+    font-family: var(--font-heading);
+    font-weight: 600;
     transition:
       background-color 120ms ease,
       border-color 120ms ease,
       color 120ms ease;
   }
 
+  .sg-btn {
+    background: var(--sg-btn-bg);
+    color: var(--sg-btn-fg);
+  }
+
   .sg-btn:hover {
-    background: #247f94;
-    border-color: #247f94;
-    color: #ffffff;
+    border-color: var(--sg-btn-bg-hover);
+    background: var(--sg-btn-bg-hover);
+    color: var(--sg-btn-fg);
   }
 
   .sg-btn:disabled,
   .sg-btn[aria-disabled='true'] {
     cursor: not-allowed;
-    border-color: var(--sg-line-strong);
+    border-color: var(--sg-line);
     background: transparent;
     color: var(--sg-muted);
   }
 
   .sg-btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--sg-line-strong);
     background: transparent;
-    color: var(--sg-fg);
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    color: var(--sg-link);
+  }
+
+  .sg-btn-ghost:hover {
+    background: var(--sg-tint);
   }
 
   .prose table {
     width: 100%;
     border-collapse: collapse;
-    border: 1px solid var(--sg-line-strong);
+    font-size: 0.9375rem;
   }
 
   .prose thead th {
-    border: 1px solid var(--sg-line-strong);
-    background: color-mix(in oklab, var(--sg-fg) 4%, var(--sg-bg));
-    padding: 0.55rem 0.75rem;
-    font-family: var(--font-heading);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    border-bottom: 2px solid var(--sg-accent);
+    padding: 0.65rem 0.75rem;
+    font-size: 0.875rem;
+    text-align: start;
     color: var(--sg-fg);
   }
 
   .prose tbody td {
-    border: 1px solid var(--sg-line);
-    padding: 0.6rem 0.75rem;
-    color: var(--sg-fg);
+    border-bottom: 1px solid var(--sg-line);
+    padding: 0.7rem 0.75rem;
   }
 
   .prose img {
-    border: 1px solid var(--sg-line-strong);
-  }
-
-  .prose hr {
-    border-color: var(--sg-line-strong);
+    border-radius: 1rem;
   }
 }
 
-/* KBar search panel */
-[data-kbar] > div,
-.kbar,
-[role='dialog'][aria-label='Search'] {
-  border-radius: 0 !important;
-}
-
-.rounded-full,
-.rounded-3xl,
-.rounded-2xl,
-.rounded-xl,
-.rounded-lg,
-.rounded-md,
-.rounded-sm,
-.rounded {
-  border-radius: 0 !important;
+/* Labels set in a heavier weight use Archivo: Questrial has no bold. */
+@layer utilities {
+  .font-medium,
+  .font-semibold,
+  .font-bold,
+  .font-extrabold {
+    font-family: var(--font-heading);
+  }
 }
 
 /* Team page avatars and cyan glow rings keep their circular shape. */
@@ -669,15 +685,15 @@ input:-webkit-autofill:focus {
   border-radius: 9999px !important;
 }
 
-/* Live App Store status checker: square badge, circular pulse. */
+/* Live App Store status checker: pill badge, circular pulse. */
 .live-status-badge {
   border: 1px solid color-mix(in oklab, #059669 58%, var(--sg-line-strong));
   background: color-mix(in oklab, #10b981 14%, var(--sg-bg));
   color: #047857;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  border-radius: 9999px;
+  letter-spacing: 0;
   box-shadow:
     0 0 0 1px color-mix(in oklab, #10b981 16%, transparent),
     0 0 10px color-mix(in oklab, #10b981 24%, transparent);

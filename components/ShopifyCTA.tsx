@@ -17,10 +17,10 @@ const ShopifyCTA = ({
   href = SHOPIFY_APP_STORE_URL,
 }: ShopifyCTAProps) => {
   return (
-    <div className="my-8 overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)]">
+    <div className="sg-card my-8 overflow-hidden">
       <div className="flex flex-col items-center p-6 sm:flex-row sm:p-8">
         <div className="mb-6 flex-shrink-0 sm:mr-8 sm:mb-0">
-          <div className="relative flex h-16 w-16 items-center justify-center border border-[var(--sg-line)] bg-[var(--sg-bg)] p-2">
+          <div className="relative flex h-16 w-16 items-center justify-center rounded-xl border border-[var(--sg-line)] bg-[var(--sg-bg)] p-2">
             <Image
               src="/static/images/blog/shopify-bag-only.svg"
               alt="Shopify"
@@ -46,7 +46,7 @@ const ShopifyCTA = ({
             </Link>
             <div className="flex items-center text-sm font-medium text-gray-500">
               <svg
-                className="mr-1.5 h-5 w-5 text-[#2e9ab3]"
+                className="mr-1.5 h-5 w-5 text-[var(--sg-link)]"
                 fill="currentColor"
                 viewBox="0 0 20 20"
               >

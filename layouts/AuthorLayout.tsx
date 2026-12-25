@@ -35,7 +35,7 @@ export default function AuthorLayout({ children, content, hideHeading }: Props) 
           </div>
         )}
         <div className="items-start space-y-2 xl:grid xl:grid-cols-3 xl:space-y-0 xl:gap-x-8">
-          <div className="relative overflow-hidden border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-6 pt-8 pb-6">
+          <div className="sg-card relative overflow-hidden px-6 pt-8 pb-6">
             <BinaryFlowOverlay accentColor="#0891b2" />
             <div className="relative z-10 flex flex-col items-center space-x-2">
               {avatarWithGlow &&

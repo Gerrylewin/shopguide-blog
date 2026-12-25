@@ -6,11 +6,8 @@ interface Props {
 
 const Tag = ({ text }: Props) => {
   return (
-    <Link
-      href={`/tags/${slug(text)}`}
-      className="text-primary-500 hover:text-primary-600 dark:hover:text-primary-400 mr-3 text-[0.68rem] font-semibold tracking-[0.14em] uppercase"
-    >
-      {text.split(' ').join('-')}
+    <Link href={`/tags/${slug(text)}`} className="sg-tag">
+      {text.split('-').join(' ')}
     </Link>
   )
 }

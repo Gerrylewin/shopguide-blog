@@ -126,13 +126,13 @@ export default function NewsletterAdminClient({ posts, trackingData }: Props) {
                   <td className="px-5 py-4">
                     <Link
                       href={`/blog/${postSlug}`}
-                      className="font-medium text-[var(--sg-fg)] hover:text-[#2e9ab3]"
+                      className="font-medium text-[var(--sg-fg)] hover:text-[var(--sg-link)]"
                     >
                       {post.title}
                     </Link>
                     <div className="mt-1 font-mono text-xs text-[var(--sg-muted)]">{postSlug}</div>
                     {status?.status === 'success' && (
-                      <p className="mt-2 text-xs text-[#2e9ab3]">
+                      <p className="mt-2 text-xs text-[var(--sg-link)]">
                         Sent successfully. {status.data?.sent} emails sent.
                       </p>
                     )}

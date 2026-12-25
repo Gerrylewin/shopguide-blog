@@ -4,7 +4,7 @@ import { Dialog, DialogPanel, Transition, TransitionChild } from '@headlessui/re
 import { disableBodyScroll, enableBodyScroll, clearAllBodyScrollLocks } from 'body-scroll-lock'
 import { Fragment, useState, useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
-import NextImage from 'next/image'
+import Logo from './Logo'
 import Link from './Link'
 import headerNavLinks from '@/data/headerNavLinks'
 import siteMetadata from '@/data/siteMetadata'
@@ -44,13 +44,13 @@ const MobileNav = () => {
         aria-label="Toggle Menu"
         aria-expanded={navShow}
         onClick={onToggleNav}
-        className="focus-visible:ring-primary-500 focus-visible:ring-2 focus-visible:outline-none sm:hidden"
+        className="focus-visible:ring-primary-500 focus-visible:ring-2 focus-visible:outline-none lg:hidden"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 20 20"
           fill="currentColor"
-          className="h-8 w-8 text-[var(--sg-fg)] hover:text-[#2e9ab3]"
+          className="h-8 w-8 text-[var(--sg-fg)] hover:text-[var(--sg-link)]"
         >
           <path
             fillRule="evenodd"
@@ -72,26 +72,17 @@ const MobileNav = () => {
             unmount={false}
           >
             <DialogPanel className="fixed inset-0 z-70 flex h-full w-full flex-col bg-[var(--sg-bg)]">
-              <div className="flex min-h-14 items-stretch border-b border-[var(--sg-line-strong)]">
+              <div className="flex min-h-20 items-center px-5">
                 <Link
                   href="https://yourshopguide.com"
                   aria-label={siteMetadata.headerTitle}
-                  className="flex items-center gap-2 border-r border-[var(--sg-line-strong)] px-4 py-3"
+                  className="shrink-0"
                   onClick={onToggleNav}
                 >
-                  <NextImage
-                    src="/static/images/shopguide-logo-new.png"
-                    alt="ShopGuide Logo"
-                    width={28}
-                    height={23}
-                    className="block"
-                  />
-                  <span className="font-heading text-sm font-semibold tracking-tight text-[var(--sg-fg)]">
-                    ShopGuide
-                  </span>
+                  <Logo />
                 </Link>
                 <button
-                  className="ml-auto flex w-14 items-center justify-center border-l border-[var(--sg-line-strong)] text-[var(--sg-fg)] hover:text-[#2e9ab3] focus-visible:ring-2 focus-visible:ring-[#2e9ab3] focus-visible:outline-none"
+                  className="ml-auto flex h-11 w-11 items-center justify-center rounded-full text-[var(--sg-fg)] hover:text-[var(--sg-link)] focus-visible:ring-2 focus-visible:ring-[#2e9ab3] focus-visible:outline-none"
                   aria-label="Close Menu"
                   onClick={onToggleNav}
                 >
@@ -113,7 +104,7 @@ const MobileNav = () => {
               <nav
                 ref={navRef}
                 aria-label="Mobile"
-                className="flex min-h-0 flex-1 flex-col overflow-y-auto"
+                className="flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto px-3 py-2"
               >
                 {headerNavLinks.map((link) => {
                   const remote = /^https?:\/\//i.test(link.href)
@@ -123,18 +114,13 @@ const MobileNav = () => {
                       key={link.title}
                       href={link.href}
                       {...(remote ? { target: '_blank' as const, rel: 'noopener noreferrer' } : {})}
-                      className={`font-heading flex items-center border-b border-[var(--sg-line)] px-5 py-4 text-[0.78rem] font-semibold tracking-[0.14em] uppercase ${
+                      className={`flex items-center rounded-xl px-4 py-3.5 text-lg font-semibold ${
                         active
-                          ? 'bg-[color-mix(in_oklab,#2e9ab3_12%,var(--sg-bg))] text-[#2e9ab3]'
-                          : 'text-[var(--sg-fg)] hover:bg-[color-mix(in_oklab,var(--sg-fg)_4%,transparent)] hover:text-[#2e9ab3]'
+                          ? 'bg-[var(--sg-tint)] text-[var(--sg-link)]'
+                          : 'text-[var(--sg-fg)] hover:bg-[color-mix(in_oklab,var(--sg-fg)_4%,transparent)] hover:text-[var(--sg-link)]'
                       }`}
                       onClick={onToggleNav}
                     >
-                      {active ? (
-                        <span aria-hidden="true" className="mr-3 h-4 w-0.5 bg-[#2e9ab3]" />
-                      ) : (
-                        <span aria-hidden="true" className="mr-3 h-4 w-0.5 bg-transparent" />
-                      )}
                       {link.title}
                     </Link>
                   )

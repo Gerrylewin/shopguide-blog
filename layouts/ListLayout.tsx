@@ -92,7 +92,7 @@ export default function ListLayout({
               type="text"
               onChange={(e) => setSearchValue(e.target.value)}
               placeholder="Search articles"
-              className="block w-full border border-[var(--sg-line-strong)] bg-[var(--sg-bg)] px-4 py-2 text-[var(--sg-fg)] focus:border-[#2e9ab3] focus:ring-0 focus:outline-none"
+              className="sg-card block w-full px-4 py-2 text-[var(--sg-fg)] focus:border-[#2e9ab3] focus:ring-0 focus:outline-none"
             />
           </label>
         </div>
