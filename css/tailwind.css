@@ -66,6 +66,8 @@
 */
 @layer base {
   :root {
+    --sg-footer-font-heading: var(--font-archivo), sans-serif;
+    --sg-footer-font-body: var(--font-questrial), sans-serif;
     --sg-bg: #ffffff;
     --sg-surface: #ffffff;
     --sg-fg: #0d0324;
@@ -486,44 +488,6 @@ input:-webkit-autofill:focus {
 
   .animate-neon-pulse {
     animation: neon-pulse 3s ease-in-out infinite;
-  }
-}
-
-/* ShopGuide storefront footer — payment row (matches Shopify component-list-payment.css) */
-@layer components {
-  .sg-footer .visually-hidden {
-    position: absolute !important;
-    overflow: hidden;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    border: 0;
-    clip: rect(0 0 0 0);
-  }
-
-  .sg-footer .list-payment {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin: -0.5rem 0;
-    padding-top: 1rem;
-    padding-left: 0;
-    list-style: none;
-  }
-
-  @media screen and (min-width: 750px) {
-    .sg-footer .list-payment {
-      justify-content: flex-end;
-      margin: -0.5rem;
-      padding-top: 0;
-    }
-  }
-
-  .sg-footer .list-payment__item {
-    align-items: center;
-    display: flex;
-    padding: 0.5rem;
   }
 }
 

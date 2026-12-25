@@ -24,6 +24,9 @@ export const footerColumns: FooterColumn[] = [
         label: 'ShopGuide vs Tidio',
         href: `${shopStoreUrl}/blogs/why-shopguide/shopguide-vs-tidio`,
       },
+      { label: 'ShopGuide for Agencies', href: `${shopStoreUrl}/pages/for-agencies` },
+      { label: 'ShopGuide for Developers', href: `${shopStoreUrl}/pages/for-developers` },
+      { label: 'Become a Partner', href: `${shopStoreUrl}/pages/partners` },
     ],
     button: {
       label: 'Free store audit',
@@ -32,14 +35,14 @@ export const footerColumns: FooterColumn[] = [
   },
   {
     title: 'Integrations',
-    titleHref: 'https://integrations.yourshopguide.com/shopify',
+    titleHref: `${shopStoreUrl}/blogs/integrations`,
     links: [
-      { label: 'Slack', href: 'https://integrations.yourshopguide.com/post/Slack' },
-      { label: 'Klaviyo', href: 'https://integrations.yourshopguide.com/post/klaviyo' },
-      { label: 'Smile.io', href: 'https://integrations.yourshopguide.com/post/smile-io' },
-      { label: 'Alia', href: 'https://integrations.yourshopguide.com/post/Alia' },
-      { label: 'Judge.me', href: 'https://integrations.yourshopguide.com/post/judge-me' },
-      { label: 'Rivyo', href: 'https://integrations.yourshopguide.com/post/rivyo' },
+      { label: 'Slack', href: `${shopStoreUrl}/blogs/integrations` },
+      { label: 'Klaviyo', href: `${shopStoreUrl}/blogs/integrations/klaviyo-shopguide` },
+      { label: 'Smile.io', href: `${shopStoreUrl}/blogs/integrations/smile-io-shopguide` },
+      { label: 'Alia', href: `${shopStoreUrl}/blogs/integrations/alia-shopguide` },
+      { label: 'Judge.me', href: `${shopStoreUrl}/blogs/integrations/judge-me-shopguide` },
+      { label: 'Rivyo', href: `${shopStoreUrl}/blogs/integrations/rivyo-shopguide` },
     ],
   },
   {
@@ -47,20 +50,19 @@ export const footerColumns: FooterColumn[] = [
     titleHref: 'https://www.linkedin.com/company/yourshopguide',
     titleTargetBlank: true,
     links: [
+      { label: 'Trust & Compliance', href: `${shopStoreUrl}/pages/trust` },
       {
         label: 'About the founder',
         href: 'https://blog.yourshopguide.com/blog/from-chatbots-to-digital-employees-how-noah-muller-is-building-the-future-of-agentic-commerce',
       },
       { label: 'About the team', href: 'https://blog.yourshopguide.com/about' },
-      { label: 'ShopGuide and PathGuide', href: 'https://blog.yourshopguide.com/shopify-apps' },
+      { label: 'Case studies', href: `${shopStoreUrl}/pages/case-studies` },
       {
-        label: 'Free ShopGuide Demo',
-        href: 'https://cal.com/noah-mueller/book-a-call',
-      },
-      {
-        label: 'ShopGuide Tutorial [YouTube]',
+        label: 'ShopGuide tutorial [YouTube]',
         href: 'https://youtu.be/PYH2w-_xjuE?si=_pDuKteeINOO-Ylm',
       },
+      { label: "What's new", href: `${shopStoreUrl}/pages/whats-new` },
+      { label: 'Impressum', href: `${shopStoreUrl}/pages/impressum` },
     ],
   },
 ]

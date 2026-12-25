@@ -1,0 +1,234 @@
+/*
+ * Footer, matched to the ShopGuide storefront theme (shopguide-theme: sections/footer.liquid +
+ * assets/section-footer.css, "saas" layout). The theme is the source of truth. Its root font size is
+ * 10.5px, so its rem values are written here as px.
+ * shopguide-blog/css/footer.css and shopguide-docs/src/css/footer.css are the same file: change both.
+ */
+.sg-footer {
+  padding: 30px 0 45px;
+  background: #2c9ab4;
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--sg-footer-font-body);
+  font-size: 15.75px;
+  line-height: 1.75;
+  letter-spacing: 0.63px;
+  text-align: left;
+}
+
+.sg-footer *,
+.sg-footer *::before {
+  box-sizing: border-box;
+}
+
+.sg-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sg-footer li {
+  margin: 0;
+}
+
+.sg-footer__top,
+.sg-footer__row {
+  width: 100%;
+  max-width: 1260px;
+  margin: 0 auto;
+}
+
+.sg-footer__top {
+  padding: 0 40px 42px;
+}
+
+.sg-footer__column {
+  min-width: 0;
+  margin: 42px 0;
+}
+
+.sg-footer__column:first-child {
+  margin-top: 0;
+}
+
+.sg-footer .sg-footer__heading {
+  margin: 0 0 12.6px;
+  color: #fff;
+  font-family: var(--sg-footer-font-heading);
+  font-size: 11.55px;
+  font-weight: 600;
+  line-height: 1.286;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.sg-footer .sg-footer__heading a {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.sg-footer .sg-footer__link {
+  display: block;
+  padding: 4.725px 0;
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 14.175px;
+  line-height: 1.45;
+  text-decoration: none;
+}
+
+/* White button, darker teal text: about 5:1. */
+.sg-footer .sg-footer__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46.2px;
+  margin-top: 25.2px;
+  padding: 0 25.2px;
+  border-radius: 41px;
+  background: #fff;
+  color: #1f7a8c;
+  font-family: var(--sg-footer-font-body);
+  font-size: 15.75px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 1.05px;
+  text-decoration: none;
+}
+
+.sg-footer .sg-footer__button:hover {
+  color: #1f7a8c;
+  text-decoration: none;
+  box-shadow: 0 0 0 1px #fff;
+}
+
+.sg-footer a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.sg-footer__row {
+  padding: 0 15.75px;
+}
+
+.sg-footer__row--payment {
+  margin-bottom: 5.25px;
+  padding: 15.75px 36.75px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sg-footer .visually-hidden {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0 0 0 0);
+}
+
+.sg-footer .list-payment {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: -5.25px 0;
+  padding-top: 10.5px;
+}
+
+.sg-footer .list-payment__item {
+  display: flex;
+  align-items: center;
+  padding: 5.25px;
+}
+
+.sg-footer__copyright {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12.6px 25.2px;
+  padding-top: 13.125px;
+  font-size: 11.55px;
+  line-height: 1.667;
+  letter-spacing: 0.735px;
+}
+
+.sg-footer .sg-footer__copyright a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+}
+
+.sg-footer__policies li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.sg-footer__policies li::before {
+  content: '\00B7';
+  padding: 0 8.4px;
+}
+
+.sg-footer__policies a {
+  display: block;
+  padding: 6.3px 0;
+}
+
+@media screen and (min-width: 750px) {
+  .sg-footer {
+    padding: 40px 0 60px;
+    font-size: 16.8px;
+  }
+
+  .sg-footer__top {
+    display: grid;
+    grid-template-columns: minmax(126px, 1.25fr) minmax(105px, 1fr) minmax(105px, 1fr);
+    column-gap: clamp(21px, 4vw, 36.75px);
+    align-items: start;
+    padding: 0 52.5px 42px;
+  }
+
+  .sg-footer__column {
+    margin: 0;
+  }
+
+  .sg-footer .sg-footer__link:hover,
+  .sg-footer .sg-footer__copyright a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  .sg-footer__row {
+    padding: 0 52.5px;
+  }
+
+  .sg-footer__row--payment {
+    padding: 47.25px 52.5px 15.75px;
+  }
+
+  .sg-footer .list-payment {
+    margin: -5.25px;
+    padding-top: 0;
+  }
+
+  .sg-footer__copyright {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .sg-footer__policies {
+    flex: 1 1 auto;
+    text-align: right;
+  }
+
+  .sg-footer__policies a {
+    padding: 0;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .sg-footer .sg-footer__heading {
+    font-size: 12.075px;
+  }
+}
